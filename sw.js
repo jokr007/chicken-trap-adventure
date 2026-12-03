@@ -1,5 +1,5 @@
-// إعدادات كاش اللعبة الأصلية PWA للتشغيل السلس دون إنترنت (إصدار متوافق v21 - 30 مستوى وأفخاخ متطورة)
-const CACHE_NAME = 'chicken-game-v21';
+// إعدادات كاش اللعبة الأصلية PWA للتشغيل السلس دون إنترنت (إصدار متوافق v22 - جاهز لمراجعة AdSense)
+const CACHE_NAME = 'chicken-game-v22';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

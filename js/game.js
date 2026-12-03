@@ -234,14 +234,6 @@ class ChickenGame {
     }
 
     startLevel(index) {
-        // فحص شرط الاشتراك الإلزامي في القناة للعب
-        if (window.featuresManager && !window.featuresManager.canPlay()) {
-            window.featuresManager.showMandatorySubModal(() => {
-                this.startLevel(index);
-            });
-            return;
-        }
-
         if (index < 0 || index >= window.GAME_LEVELS.length) return;
         this.currentLevelIndex = index;
         const levelData = window.GAME_LEVELS[index];

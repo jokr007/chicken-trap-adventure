@@ -558,13 +558,9 @@ class FeaturesManager {
         }
     }
 
-    // هل اللاعب مستوفٍ لشرط الاشتراك الإلزامي؟
+    // السماح باللعب مباشرة للجميع (الاشتراك اختياري وتشجيعي للامتثال لسياسات AdSense)
     canPlay() {
-        if (window.adminManager?.config && window.adminManager.config.mandatorySubEnabled === false) {
-            return true;
-        }
-        return localStorage.getItem('hasSubscribed') === 'true' || 
-               localStorage.getItem('chicken_mandatory_subscribed') === 'true';
+        return true;
     }
 
     // تحديث بطاقة ومعلومات القناة المعروضة للجمهور
@@ -701,15 +697,7 @@ class FeaturesManager {
             }
         });
 
-        // الفحص الأولي بعد تحميل الصفحة
-        setTimeout(() => {
-            this.checkAndEnforceAdblock();
-        }, 1500);
-
-        // فحص دوري خفيف كل 4 ثوانٍ
-        this.adblockCheckInterval = setInterval(() => {
-            this.checkAndEnforceAdblock();
-        }, 4000);
+        // تم تعطيل الحظر التلقائي لمانع الإعلانات للامتثال لسياسات Google AdSense وعدم حجب المحتوى عن المراجعين
     }
 
     async detectAdblock() {
