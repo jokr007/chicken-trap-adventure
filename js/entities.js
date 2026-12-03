@@ -594,6 +594,84 @@ class ChickenPlayer {
             ctx.restore();
         }
 
+        // رسم السلاح أو العتاد في يد الدجاجة
+        if (equippedWeapon && equippedWeapon !== 'none') {
+            ctx.save();
+            const handBob = this.isMoving ? Math.sin(this.walkCycle) * 1.5 : 0;
+            ctx.translate(8, 3 + handBob);
+
+            if (equippedWeapon === 'wood_sword' || equippedWeapon === 'iron_sword' || equippedWeapon === 'fire_sword') {
+                ctx.rotate(-0.55);
+                ctx.fillStyle = '#5d4037';
+                ctx.fillRect(-2, -2, 4, 6);
+                ctx.fillStyle = '#ffd54f';
+                ctx.fillRect(-5, -3, 10, 2.5);
+                if (equippedWeapon === 'wood_sword') {
+                    ctx.fillStyle = '#a1887f';
+                    ctx.strokeStyle = '#6d4c41';
+                } else if (equippedWeapon === 'iron_sword') {
+                    ctx.fillStyle = '#cfd8dc';
+                    ctx.strokeStyle = '#607d8b';
+                } else {
+                    ctx.fillStyle = '#ff6d00';
+                    ctx.strokeStyle = '#ffd740';
+                    ctx.shadowColor = '#ff3d00';
+                    ctx.shadowBlur = 8;
+                }
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(-2, -3);
+                ctx.lineTo(-1.5, -17);
+                ctx.lineTo(0, -21);
+                ctx.lineTo(1.5, -17);
+                ctx.lineTo(2, -3);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+            } else if (equippedWeapon === 'shield_arm') {
+                ctx.fillStyle = '#1e88e5';
+                ctx.strokeStyle = '#ffd740';
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.moveTo(-5, -6);
+                ctx.lineTo(5, -6);
+                ctx.lineTo(5, 2);
+                ctx.quadraticCurveTo(0, 9, -5, 2);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+            } else if (equippedWeapon === 'magic_wand') {
+                ctx.rotate(-0.45);
+                ctx.fillStyle = '#8e24aa';
+                ctx.fillRect(-1.5, -16, 3, 18);
+                ctx.fillStyle = '#ffd740';
+                ctx.shadowColor = '#ffea00';
+                ctx.shadowBlur = 8;
+                ctx.beginPath();
+                ctx.arc(0, -17, 4, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (equippedWeapon === 'golden_bow') {
+                ctx.strokeStyle = '#ffb300';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                ctx.arc(-2, -2, 10, -Math.PI * 0.45, Math.PI * 0.45);
+                ctx.stroke();
+                ctx.strokeStyle = '#eceff1';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(0, -11);
+                ctx.lineTo(0, 7);
+                ctx.stroke();
+                ctx.strokeStyle = '#8d6e63';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(-2, -2);
+                ctx.lineTo(11, -2);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
         // تأثير فقاعة الدرع الواقي
         if (this.hasShield) {
             ctx.save();
@@ -2285,6 +2363,116 @@ class AmbushFox {
             ctx.fillText('🦊💥!', 0, -22);
         }
 
+        ctx.restore();
+    }
+}
+
+// الحفرة المفاجئة في الطريق (Sudden Pop-up Pit Trap)
+class SuddenPitTrap {
+    constructor(x, y, w = 54, h = 54, offset = 0, cycleTime = 190) {
+        this.x = x;
+        this.y = y;
+        this.w = w;
+        this.h = h;
+        this.cycleTime = cycleTime;
+        this.timer = offset % cycleTime;
+        this.state = 'closed'; // 'closed', 'warning', 'opened'
+        this.openProgress = 0;
+    }
+
+    update(isFrozen, particles = []) {
+        if (isFrozen) return;
+
+        this.timer = (this.timer + 1) % this.cycleTime;
+        const warnStart = Math.floor(this.cycleTime * 0.42);
+        const openStart = Math.floor(this.cycleTime * 0.60);
+
+        if (this.timer < warnStart) {
+            this.state = 'closed';
+            this.openProgress = Math.max(0, this.openProgress - 0.15);
+        } else if (this.timer < openStart) {
+            this.state = 'warning';
+            if (particles && Math.random() > 0.65) {
+                particles.push(new Particle(
+                    this.x + Math.random() * this.w,
+                    this.y + Math.random() * this.h,
+                    '#ff9800',
+                    2,
+                    (Math.random() - 0.5) * 1.5,
+                    -Math.random() * 1.5,
+                    16
+                ));
+            }
+        } else {
+            if (this.state !== 'opened') {
+                if (window.soundEngine && window.soundEngine.playPitfallCollapse) {
+                    window.soundEngine.playPitfallCollapse();
+                }
+            }
+            this.state = 'opened';
+            this.openProgress = Math.min(1, this.openProgress + 0.22);
+        }
+    }
+
+    checkFall(player) {
+        if (this.state !== 'opened' || this.openProgress < 0.5) return false;
+        return (
+            player.x > this.x + 8 &&
+            player.x < this.x + this.w - 8 &&
+            player.y > this.y + 8 &&
+            player.y < this.y + this.h - 8
+        );
+    }
+
+    draw(ctx) {
+        if (this.state === 'closed' && this.openProgress <= 0.02) return;
+
+        ctx.save();
+        if (this.state === 'warning') {
+            const pulse = 0.5 + 0.5 * Math.sin(Date.now() * 0.025);
+            ctx.fillStyle = `rgba(255, 87, 34, ${0.15 + pulse * 0.2})`;
+            ctx.fillRect(this.x, this.y, this.w, this.h);
+
+            ctx.strokeStyle = `rgba(255, 152, 0, ${0.65 + pulse * 0.35})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(this.x + 6, this.y + 8);
+            ctx.lineTo(this.x + this.w * 0.5, this.y + this.h * 0.45);
+            ctx.lineTo(this.x + this.w - 6, this.y + 12);
+            ctx.moveTo(this.x + this.w * 0.5, this.y + this.h * 0.45);
+            ctx.lineTo(this.x + this.w * 0.35, this.y + this.h - 6);
+            ctx.moveTo(this.x + this.w * 0.5, this.y + this.h * 0.45);
+            ctx.lineTo(this.x + this.w - 10, this.y + this.h - 8);
+            ctx.stroke();
+        } else {
+            const pad = (1 - this.openProgress) * (this.w * 0.35);
+            const rx = this.x + pad;
+            const ry = this.y + pad;
+            const rw = Math.max(4, this.w - pad * 2);
+            const rh = Math.max(4, this.h - pad * 2);
+
+            ctx.fillStyle = '#0d0907';
+            ctx.fillRect(rx, ry, rw, rh);
+
+            ctx.strokeStyle = '#ff5722';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(rx, ry, rw, rh);
+
+            if (this.openProgress > 0.6) {
+                ctx.fillStyle = '#b0bec5';
+                const cols = 3;
+                const step = rw / cols;
+                for (let i = 0; i < cols; i++) {
+                    const sx = rx + i * step + step / 2;
+                    ctx.beginPath();
+                    ctx.moveTo(sx - 4, ry + rh - 2);
+                    ctx.lineTo(sx, ry + rh - 12);
+                    ctx.lineTo(sx + 4, ry + rh - 2);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+            }
+        }
         ctx.restore();
     }
 }

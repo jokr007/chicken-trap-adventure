@@ -42,6 +42,7 @@ class ChickenGame {
         this.darts = [];
         this.foxes = [];
         this.hiddenPits = [];
+        this.suddenPits = [];
         this.spikedBalls = [];
         this.ambushFoxes = [];
         this.collectibles = [];
@@ -298,6 +299,11 @@ class ChickenGame {
             new HiddenPitTrap(p.x, p.y, p.w, p.h)
         );
 
+        // الحفر المفاجئة التي تظهر في الطريق وتنغلق دورياً
+        this.suddenPits = (levelData.suddenPits || []).map(p =>
+            new SuddenPitTrap(p.x, p.y, p.w, p.h, p.offset || 0, p.cycleTime || 190)
+        );
+
         // الكرات الحديدية المشوكة الدوارة والمتأرجحة
         this.spikedBalls = (levelData.spikedBalls || []).map(b =>
             new SpikedIronBall(b)
@@ -427,6 +433,45 @@ class ChickenGame {
                 if (isDead && this.player.lives <= 0) {
                     this.handleGameOver();
                     return;
+                }
+            }
+        }
+
+        // تحديث الحفر المفاجئة في الطريق
+        for (let spit of this.suddenPits) {
+            spit.update(isFrozen, this.particles);
+            if (spit.checkFall(this.player)) {
+                const isDead = this.player.takeDamage(this.particles);
+                this.screenShake = 16;
+                this.addFloatingText("حفرة مفاجئة في الطريق!", this.player.x, this.player.y - 18, '#ff9800');
+                this.player.resetPosition();
+                this.updateHUD();
+                if (isDead && this.player.lives <= 0) {
+                    this.handleGameOver();
+                    return;
+                }
+            }
+        }
+
+        // فحص ملامسة الحواجز والجدران الشائكة
+        for (let wall of this.walls) {
+            if (wall.type === 'thorny') {
+                const closestX = Math.max(wall.x, Math.min(this.player.x, wall.x + wall.w));
+                const closestY = Math.max(wall.y, Math.min(this.player.y, wall.y + wall.h));
+                const dx = this.player.x - closestX;
+                const dy = this.player.y - closestY;
+                const thornRange = this.player.radius + 3;
+                if ((dx * dx + dy * dy) <= (thornRange * thornRange)) {
+                    const isDead = this.player.takeDamage(this.particles);
+                    this.addFloatingText("حاجز شائك!", this.player.x, this.player.y - 16, '#ff5252');
+                    if (isDead) {
+                        this.player.resetPosition();
+                        if (this.player.lives <= 0) {
+                            this.handleGameOver();
+                            return;
+                        }
+                    }
+                    break;
                 }
             }
         }
@@ -875,6 +920,11 @@ class ChickenGame {
             pit.draw(this.ctx);
         }
 
+        // رسم الحفر المفاجئة في الطريق
+        for (let spit of this.suddenPits) {
+            spit.draw(this.ctx);
+        }
+
         // رسم الجدران والبوابات
         this.drawWalls();
 
@@ -1012,6 +1062,70 @@ class ChickenGame {
                     }
                 }
             }
+        } else if (theme === 'rocky') {
+            // وادي الصخور الوعر
+            this.ctx.fillStyle = '#5d534a';
+            this.ctx.fillRect(0, 0, this.mapWidth, this.mapHeight);
+            this.ctx.fillStyle = '#4e453d';
+            for (let x = 0; x < this.mapWidth; x += 60) {
+                for (let y = 0; y < this.mapHeight; y += 60) {
+                    if ((x / 60 + y / 60) % 2 === 0) {
+                        this.ctx.fillRect(x, y, 60, 60);
+                    }
+                }
+            }
+        } else if (theme === 'thorny') {
+            // غابة الأشواك المظلمة
+            this.ctx.fillStyle = '#2b3d2c';
+            this.ctx.fillRect(0, 0, this.mapWidth, this.mapHeight);
+            this.ctx.fillStyle = '#1f2e20';
+            for (let x = 0; x < this.mapWidth; x += 60) {
+                for (let y = 0; y < this.mapHeight; y += 60) {
+                    if ((x / 60 + y / 60) % 2 === 0) {
+                        this.ctx.fillRect(x, y, 60, 60);
+                    }
+                }
+            }
+        } else if (theme === 'desert') {
+            // أطلال الصحراء الذهبية
+            this.ctx.fillStyle = '#c29b61';
+            this.ctx.fillRect(0, 0, this.mapWidth, this.mapHeight);
+            this.ctx.fillStyle = '#b08950';
+            for (let x = 0; x < this.mapWidth; x += 60) {
+                for (let y = 0; y < this.mapHeight; y += 60) {
+                    if ((x / 60 + y / 60) % 2 === 0) {
+                        this.ctx.fillRect(x, y, 60, 60);
+                    }
+                }
+            }
+        } else if (theme === 'ice') {
+            // كهوف الجليد الزرقاء
+            this.ctx.fillStyle = '#2c4a5e';
+            this.ctx.fillRect(0, 0, this.mapWidth, this.mapHeight);
+            this.ctx.fillStyle = '#233c4d';
+            for (let x = 0; x < this.mapWidth; x += 60) {
+                for (let y = 0; y < this.mapHeight; y += 60) {
+                    if ((x / 60 + y / 60) % 2 === 0) {
+                        this.ctx.fillRect(x, y, 60, 60);
+                    }
+                }
+            }
+        } else if (theme === 'abyss') {
+            // أعماق الظلام الأسطورية
+            this.ctx.fillStyle = '#21182b';
+            this.ctx.fillRect(0, 0, this.mapWidth, this.mapHeight);
+            this.ctx.fillStyle = '#181021';
+            for (let x = 0; x < this.mapWidth; x += 60) {
+                for (let y = 0; y < this.mapHeight; y += 60) {
+                    if ((x / 60 + y / 60) % 2 === 0) {
+                        this.ctx.fillRect(x, y, 60, 60);
+                    }
+                }
+            }
+        } else {
+            // خلفية افتراضية (مثل mud)
+            this.ctx.fillStyle = '#5c4938';
+            this.ctx.fillRect(0, 0, this.mapWidth, this.mapHeight);
         }
     }
 
@@ -1038,6 +1152,65 @@ class ChickenGame {
                     this.ctx.beginPath();
                     this.ctx.arc(wall.x + wall.w / 2, wall.y + wall.h / 2 - 3, 4, 0, Math.PI * 2);
                     this.ctx.rect(wall.x + wall.w / 2 - 4.5, wall.y + wall.h / 2 - 2, 9, 7);
+                    this.ctx.fill();
+                }
+            } else if (wall.type === 'rock') {
+                // صخور وحواجز جبلية خشنة
+                this.ctx.fillStyle = '#78909c';
+                this.ctx.strokeStyle = '#37474f';
+                this.ctx.lineWidth = 2.5;
+                this.ctx.beginPath();
+                this.ctx.roundRect ? this.ctx.roundRect(wall.x, wall.y, wall.w, wall.h, 10) : this.ctx.rect(wall.x, wall.y, wall.w, wall.h);
+                this.ctx.fill();
+                this.ctx.stroke();
+
+                // لمعان علوي وتشققات صخرية
+                this.ctx.fillStyle = '#90a4ae';
+                this.ctx.fillRect(wall.x + 5, wall.y + 4, Math.max(4, wall.w - 10), Math.min(6, wall.h * 0.25));
+                this.ctx.strokeStyle = '#455a64';
+                this.ctx.lineWidth = 1.2;
+                this.ctx.beginPath();
+                this.ctx.moveTo(wall.x + wall.w * 0.25, wall.y + wall.h * 0.35);
+                this.ctx.lineTo(wall.x + wall.w * 0.55, wall.y + wall.h * 0.6);
+                this.ctx.lineTo(wall.x + wall.w * 0.4, wall.y + wall.h * 0.85);
+                this.ctx.stroke();
+            } else if (wall.type === 'thorny') {
+                // حاجز شائك معدني / خشبي بأشواك حادة على الحواف
+                this.ctx.fillStyle = '#2c221e';
+                this.ctx.fillRect(wall.x, wall.y, wall.w, wall.h);
+                this.ctx.strokeStyle = '#b71c1c';
+                this.ctx.lineWidth = 2;
+                this.ctx.strokeRect(wall.x, wall.y, wall.w, wall.h);
+
+                // رسم أشواك حادة على المحيط
+                this.ctx.fillStyle = '#cfd8dc';
+                const step = 16;
+                for (let sx = wall.x + 8; sx < wall.x + wall.w - 4; sx += step) {
+                    // أعلى
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(sx - 4, wall.y);
+                    this.ctx.lineTo(sx, wall.y - 6);
+                    this.ctx.lineTo(sx + 4, wall.y);
+                    this.ctx.fill();
+                    // أسفل
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(sx - 4, wall.y + wall.h);
+                    this.ctx.lineTo(sx, wall.y + wall.h + 6);
+                    this.ctx.lineTo(sx + 4, wall.y + wall.h);
+                    this.ctx.fill();
+                }
+                for (let sy = wall.y + 8; sy < wall.y + wall.h - 4; sy += step) {
+                    // يسار
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(wall.x, sy - 4);
+                    this.ctx.lineTo(wall.x - 6, sy);
+                    this.ctx.lineTo(wall.x, sy + 4);
+                    this.ctx.fill();
+                    // يمين
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(wall.x + wall.w, sy - 4);
+                    this.ctx.lineTo(wall.x + wall.w + 6, sy);
+                    this.ctx.lineTo(wall.x + wall.w, sy + 4);
                     this.ctx.fill();
                 }
             } else {
