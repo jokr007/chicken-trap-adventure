@@ -1,5 +1,5 @@
-// إعدادات كاش اللعبة الأصلية PWA للتشغيل السلس دون إنترنت (إصدار متوافق v18 - تكامل AdMob و AdSense)
-const CACHE_NAME = 'chicken-game-v18';
+// إعدادات كاش اللعبة الأصلية PWA للتشغيل السلس دون إنترنت (إصدار متوافق v19 - متجر السكينات والأسلحة)
+const CACHE_NAME = 'chicken-game-v19';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -26,6 +26,7 @@ const ASSETS_TO_CACHE = [
   './js/admin.js',
   './js/ads.js',
   './js/features.js',
+  './js/shop.js',
   './js/vouchers.js',
   './js/withdraw.js',
   './js/referral.js',

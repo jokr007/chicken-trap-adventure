@@ -16,17 +16,17 @@ class WinnersBoardManager {
         this.playerNameKey = 'chicken_player_display_name';
         this.highestRankKey = 'chicken_player_highest_rank';
         
-        // البيانات الافتراضية الأولية للفائزين
+        // البيانات الافتراضية الأولية للفائزين (مكافآت سكينات وأسلحة وبيض داخل اللعبة)
         this.defaultWinners = [
-            { id: 'w1', name: 'صقر_الميدان 🦅', score: 32500, prize: '🥇 بطاقة Google Play بقيمة 10$', date: 'منذ 10 دقائق', avatar: '👑' },
-            { id: 'w2', name: 'كوكو_المفترس 🐔', score: 28400, prize: '🥈 660 شدة ببجي موبايل', date: 'منذ 25 دقيقة', avatar: '🔥' },
-            { id: 'w3', name: 'أمير_الألعاب 🎮', score: 24900, prize: '🥉 530 جوهرة فري فاير', date: 'منذ 40 دقيقة', avatar: '⚡' },
-            { id: 'w4', name: 'نور_الهدى 🌟', score: 19800, prize: '🎁 كود شحن فوري 5$', date: 'منذ ساعة', avatar: '💎' },
-            { id: 'w5', name: 'فارس_الظلام ⚔️', score: 16500, prize: '💰 سحب كاش 3$ فودافون/باي بال', date: 'منذ ساعتين', avatar: '🛡️' },
-            { id: 'w6', name: 'مغامر_الصحراء 🏜️', score: 13200, prize: '⭐ مكافأة دعوة الأصدقاء (+2,500)', date: 'منذ 3 ساعات', avatar: '🎯' },
-            { id: 'w7', name: 'ياسين_البطل 🏆', score: 10500, prize: '🍗 باقة دروع حماية مضاعفة', date: 'منذ 4 ساعات', avatar: '🚀' },
-            { id: 'w8', name: 'أحمد_الأسطورة 🦁', score: 8200, prize: '🎁 قسيمة ألعاب مجانية', date: 'منذ 5 ساعات', avatar: '✨' },
-            { id: 'w9', name: 'سيف_النصر ⚔️', score: 6100, prize: '💎 شحن 100 جوهرة إضافية', date: 'منذ 6 ساعات', avatar: '🎖️' }
+            { id: 'w1', name: 'صقر_الميدان 🦅', score: 52500, prize: '✨ سكين الدجاجة المجَرّية + 5,000 بيضة ذهبية', date: 'منذ 10 دقائق', avatar: '👑' },
+            { id: 'w2', name: 'كوكو_المفترس 🐔', score: 42400, prize: '🔥 سيف النار الأسطوري ⚔️', date: 'منذ 25 دقيقة', avatar: '🔥' },
+            { id: 'w3', name: 'أمير_الألعاب 🎮', score: 35900, prize: '👑 سكين الدجاجة الذهبية الملكية', date: 'منذ 40 دقيقة', avatar: '⚡' },
+            { id: 'w4', name: 'نور_الهدى 🌟', score: 26800, prize: '🏹 قوس الصياد الذهبي + 2,500 بيضة', date: 'منذ ساعة', avatar: '💎' },
+            { id: 'w5', name: 'فارس_الظلام ⚔️', score: 21500, prize: '🍀 سكين الدجاجة الزمردية', date: 'منذ ساعتين', avatar: '🛡️' },
+            { id: 'w6', name: 'مغامر_الصحراء 🏜️', score: 16200, prize: '❄️ سكين الدجاجة الجليدية + 1,500 بيضة', date: 'منذ 3 ساعات', avatar: '🎯' },
+            { id: 'w7', name: 'ياسين_البطل 🏆', score: 12500, prize: '🛡️ درع الفارس الفولاذي', date: 'منذ 4 ساعات', avatar: '🚀' },
+            { id: 'w8', name: 'أحمد_الأسطورة 🦁', score: 10200, prize: '🥷 سكين الدجاجة الكحلة النينجا', date: 'منذ 5 ساعات', avatar: '✨' },
+            { id: 'w9', name: 'سيف_النصر ⚔️', score: 6100, prize: '🔥 سكين الدجاجة الحمراء النارية', date: 'منذ 6 ساعات', avatar: '🎖️' }
         ];
 
         this.winners = this.loadWinners();
@@ -61,13 +61,21 @@ class WinnersBoardManager {
             if (raw) {
                 const parsed = JSON.parse(raw);
                 if (Array.isArray(parsed) && parsed.length > 0) {
-                    return parsed;
+                    const hasLegacyRewards = parsed.some(item =>
+                        typeof item.prize === 'string' &&
+                        /(\$|فري فاير|ببجي|كاش|باي بال|جوجل بلاي|google play|قسيمة|شدة|جوهرة)/i.test(item.prize)
+                    );
+                    if (!hasLegacyRewards) {
+                        return parsed;
+                    }
                 }
             }
         } catch (e) {
             console.warn('تعذر قراءة قائمة الفائزين من التخزين:', e);
         }
-        return JSON.parse(JSON.stringify(this.defaultWinners));
+        const fresh = JSON.parse(JSON.stringify(this.defaultWinners));
+        try { localStorage.setItem(this.storageKey, JSON.stringify(fresh)); } catch (e) {}
+        return fresh;
     }
 
     saveWinners() {
@@ -118,14 +126,16 @@ class WinnersBoardManager {
      * تحديد الجائزة المناسبة بحسب النقاط
      */
     calculatePrize(score) {
-        if (score >= 30000) return '🥇 بطاقة Google Play بقيمة 10$ + باقة الجواهر الكبرى';
-        if (score >= 25000) return '🥈 باقة 660 شدة PUBG Mobile أو 530 جوهرة Free Fire';
-        if (score >= 20000) return '🥉 قسيمة شحن فوري 5$ أو سحب كاش بنكي';
-        if (score >= 15000) return '🎁 كود متجر قسائم الألعاب 2,500 نقطة';
-        if (score >= 10000) return '💰 رصيد محفظة وسحب أرباح متاح';
-        if (score >= 5000) return '⭐ حزمة مكافآت الإحالات والإعلانات المجانية';
-        if (score >= 2000) return '🍗 مكافأة المرحلة واجتياز الأفخاخ';
-        return '🌱 في طريقك للوصول إلى قائمة المتصدرين!';
+        if (score >= 50000) return '✨ سكين الدجاجة المجَرّية + 5,000 بيضة ذهبية 🥚';
+        if (score >= 40000) return '🔥 سيف النار الأسطوري ⚔️';
+        if (score >= 35000) return '👑 سكين الدجاجة الذهبية الملكية';
+        if (score >= 25000) return '🏹 قوس الصياد الذهبي + 2,500 بيضة 🥚';
+        if (score >= 20000) return '🍀 سكين الدجاجة الزمردية';
+        if (score >= 15000) return '❄️ سكين الدجاجة الجليدية';
+        if (score >= 10000) return '🥷 سكين الدجاجة الكحلة النينجا';
+        if (score >= 5000) return '🔥 سكين الدجاجة الحمراء النارية';
+        if (score >= 2000) return '🗡️ سيف الخشب + مكافأة البيض الذهبي 🥚';
+        return '🌱 في طريقك لجمع البيض وفتح السكينات!';
     }
 
     /**

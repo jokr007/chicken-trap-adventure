@@ -69,18 +69,26 @@
                     <span class="nav-icon">🏆</span>
                     <span>لوحة الفائزين</span>
                 </button>
+                <button class="nav-item-btn" id="navBtnShop">
+                    <span class="nav-icon">🎨</span>
+                    <span>متجر السكينات</span>
+                </button>
+                <!-- تم إخفاء متجر القسائم وسحب الأرباح مؤقتاً
                 <button class="nav-item-btn" id="navBtnVouchers">
                     <span class="nav-icon">🎁</span>
                     <span>متجر القسائم</span>
                 </button>
+                -->
                 <button class="nav-item-btn nav-btn-referral" id="navBtnReferral">
                     <span class="nav-icon">👥</span>
                     <span>ادعُ أصدقاءك (+500⭐)</span>
                 </button>
+                <!--
                 <button class="nav-item-btn nav-btn-withdraw" id="navBtnWithdraw">
                     <span class="nav-icon">💸</span>
                     <span>سحب الأرباح</span>
                 </button>
+                -->
                 <button class="nav-item-btn nav-btn-highlight" id="navBtnSubscribe">
                     <span class="nav-icon">🔔</span>
                     <span>اشترك في القناة (إلزامي)</span>
@@ -153,12 +161,17 @@
                         <button id="btnOpenWinnersBoard" class="hud-winners-badge" title="لوحة الفائزين والمكافآت المباشرة">
                             🏆 الفائزون
                         </button>
+                        <button id="btnOpenShop" class="hud-voucher-badge" title="متجر سكينات الدجاجة والأسلحة">
+                            🎨 السكينات والأسلحة
+                        </button>
+                        <!-- تم إخفاء أزرار السحب والقسائم مؤقتاً
                         <button id="btnOpenWithdrawalModal" class="hud-withdraw-badge" title="سحب الأرباح عبر ماستر كارد أو باي بال أو البنوك">
                             💸 سحب الأرباح
                         </button>
                         <button id="btnOpenVoucherStore" class="hud-voucher-badge" title="متجر شحن فري فاير وببجي وإي فوتبول وكلاش وكود">
                             🎁 قسائم الألعاب
                         </button>
+                        -->
                         <button id="btnMonetization" class="hud-earnings-badge" title="لوحة الأرباح وإعدادات الإعلانات">
                             💰 <span id="adEarningsDisplay">$0.00</span>
                         </button>
@@ -390,12 +403,17 @@
                 <button id="btnStartWinners" class="btn-action" style="background: linear-gradient(135deg, #d97706, #b45309); font-size: 0.95rem; padding: 10px 16px;">
                     🏆 قائمة الفائزين والمكافآت
                 </button>
+                <button id="btnStartShop" class="btn-action" style="background: linear-gradient(135deg, #7b1fa2, #4a148c); font-size: 1rem; padding: 10px 18px;">
+                    🎨 متجر السكينات والأسلحة (كوكو شوب)
+                </button>
+                <!-- تم إخفاء أزرار السحب والقسائم مؤقتاً
                 <button id="btnStartWithdrawal" class="btn-action" style="background: linear-gradient(135deg, #00897b, #004d40); font-size: 0.95rem; padding: 10px 16px;">
                     💸 سحب كاش وبنوك (Mastercard / PayPal / البنوك)
                 </button>
                 <button id="btnStartVoucherStore" class="btn-action" style="background: linear-gradient(135deg, #7b1fa2, #4a148c); font-size: 1rem; padding: 10px 18px;">
                     🎁 متجر شحن الألعاب (FF, PUBG, eFootball, Clash, COD)
                 </button>
+                -->
                 <button id="btnStartReferral" class="btn-action" style="background: linear-gradient(135deg, #8e24aa, #5e35b1); font-size: 0.95rem; padding: 10px 16px;">
                     👥 ادعُ أصدقاءك واربح 500 نقطة ⭐
                 </button>
@@ -729,6 +747,43 @@
         </div>
     </div>
 
+    <!-- نافذة متجر السكينات والأسلحة للدجاجة كوكو (Chicken Skins & Weapons Shop) -->
+    <div id="chickenShopModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 680px; max-height: 90vh; overflow-y: auto;">
+            <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                <h2 class="modal-title gold" style="font-size: 1.6rem;">🎨 متجر سكينات وأسلحة كوكو</h2>
+                <button id="btnCloseShop" class="btn-secondary" style="padding: 6px 14px; font-size: 0.9rem;">✕ إغلاق</button>
+            </div>
+
+            <!-- رصيد النقاط الحالي للاعب -->
+            <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px 20px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <span style="color: #90a4ae; font-size: 0.9rem;">رصيد نقاطك المتوفر للشراء:</span>
+                    <div style="font-size: 1.6rem; font-weight: 900; color: #ffd54f;">
+                        ⭐ <span id="shopPlayerScore">0</span> نقطة
+                    </div>
+                </div>
+                <div style="color: #4caf50; font-weight: 800; font-size: 0.9rem; text-align: left;">
+                    🐔 اختر لون دجاجتك وسلاحك<br>ليظهر معك داخل المراحل!
+                </div>
+            </div>
+
+            <!-- تبويبات التصفية للمتجر -->
+            <div class="voucher-tabs">
+                <button class="voucher-tab-btn shop-tab-btn active" data-tab="all">الكل (All)</button>
+                <button class="voucher-tab-btn shop-tab-btn" data-tab="skin">🐔 سكينات الدجاجة</button>
+                <button class="voucher-tab-btn shop-tab-btn" data-tab="weapon">⚔️ الأسلحة والعتاد</button>
+            </div>
+
+            <!-- شبكة كروت السكينات والأسلحة -->
+            <div id="shopGrid" class="voucher-grid">
+                <!-- يتم التوليد عبر js/shop.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- أرشفة وإخفاء نوافذ القسائم وسحب الأرباح مؤقتاً (الكود محفوظ بالكامل داخل template) -->
+    <template id="archivedRewardsModals" style="display: none;">
     <!-- نافذة متجر استبدال النقاط بقسائم شحن الألعاب (Voucher Store Modal) -->
     <div id="voucherStoreModal" class="modal-overlay">
         <div class="modal-content" style="max-width: 680px; max-height: 90vh; overflow-y: auto;">
@@ -1162,6 +1217,7 @@
             </div>
         </div>
     </div>
+    </template>
 
     <!-- نافذة من نحن About Us Modal -->
     <div id="aboutUsModal" class="modal-overlay">
@@ -2157,8 +2213,11 @@
     <script src="js/admin.js"></script>
     <script src="js/ads.js"></script>
     <script src="js/features.js"></script>
+    <script src="js/shop.js"></script>
+    <!-- تم إخفاء سكربتات القسائم والسحب مؤقتاً
     <script src="js/vouchers.js"></script>
     <script src="js/withdraw.js"></script>
+    -->
     <script src="js/referral.js"></script>
     <script src="js/winners.js"></script>
     <script src="js/dhikr.js"></script>

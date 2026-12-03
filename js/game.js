@@ -821,7 +821,11 @@ class ChickenGame {
             scoreText.innerText = `${this.score.toLocaleString()}`;
         }
 
-        // تحديث رصيد النقاط داخل متجر القسائم ونافذة السحب فورياً
+        // تحديث رصيد النقاط داخل متجر السكينات والأسلحة وباقي النوافذ فورياً
+        const shopScore = document.getElementById('shopPlayerScore');
+        if (shopScore) {
+            shopScore.innerText = `${this.score.toLocaleString()}`;
+        }
         const storeScore = document.getElementById('voucherStorePlayerScore');
         if (storeScore) {
             storeScore.innerText = `${this.score.toLocaleString()}`;
@@ -1458,6 +1462,15 @@ window.addEventListener('DOMContentLoaded', () => {
             }
         }
     });
+
+    // 5. أحداث متجر السكينات والأسلحة للدجاجة (Chicken Shop)
+    const openChickenShop = () => {
+        if (window.chickenShop && typeof window.chickenShop.openShop === 'function') {
+            window.chickenShop.openShop();
+        }
+    };
+    document.getElementById('btnOpenShop')?.addEventListener('click', openChickenShop);
+    document.getElementById('btnStartShop')?.addEventListener('click', openChickenShop);
 
     // 5. أحداث متجر قسائم شحن الألعاب (Free Fire & PUBG Store)
     const openVoucherStore = () => {

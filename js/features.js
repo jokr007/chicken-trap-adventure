@@ -39,6 +39,7 @@ class FeaturesManager {
         const navBtnSocial = document.getElementById('navBtnSocial');
         const navBtnPartners = document.getElementById('navBtnPartners');
         const navBtnContact = document.getElementById('navBtnContact');
+        const navBtnShop = document.getElementById('navBtnShop');
         const navBtnVouchers = document.getElementById('navBtnVouchers');
         const navBtnReferral = document.getElementById('navBtnReferral');
         const navBtnWithdraw = document.getElementById('navBtnWithdraw');
@@ -80,6 +81,14 @@ class FeaturesManager {
         navBtnContact?.addEventListener('click', () => {
             this.closeMobileMenu();
             this.showContactModal();
+        });
+
+        // فتح متجر السكينات والأسلحة
+        navBtnShop?.addEventListener('click', () => {
+            this.closeMobileMenu();
+            if (window.chickenShop && typeof window.chickenShop.openShop === 'function') {
+                window.chickenShop.openShop();
+            }
         });
 
         // فتح متجر القسائم

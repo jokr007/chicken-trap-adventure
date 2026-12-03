@@ -4172,3 +4172,51 @@ body.has-touch .mobile-controls,
         gap: 10px;
     }
 }
+
+/* =========================================
+   متجر السكينات والأسلحة (Chicken Shop)
+   ========================================= */
+.shop-card.equipped {
+    border-color: #00e676;
+    box-shadow: 0 0 18px rgba(0, 230, 118, 0.35);
+}
+
+.shop-card.owned {
+    border-color: #29b6f6;
+    box-shadow: 0 0 12px rgba(41, 182, 246, 0.25);
+}
+
+.shop-swatches {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin: 2px 0;
+}
+
+.shop-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    display: inline-block;
+}
+
+.shop-item-desc {
+    font-size: 0.78rem;
+    color: #b0bec5;
+    line-height: 1.4;
+    min-height: 32px;
+}
+
+.btn-redeem.owned-btn {
+    background: linear-gradient(135deg, #0288d1, #01579b);
+    color: #fff;
+    cursor: pointer;
+}
+
+.btn-redeem.equipped-btn {
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+    color: #b9f6ca;
+    cursor: default;
+    opacity: 0.9;
+}

@@ -300,9 +300,91 @@ class ChickenPlayer {
         ctx.lineTo(7 - legOffset, 15);
         ctx.stroke();
 
+        // تحديد السكين والسلاح المُجهّز من المتجر
+        const equippedSkin = (window.chickenShop && typeof window.chickenShop.getEquippedSkin === 'function')
+            ? window.chickenShop.getEquippedSkin()
+            : 'default';
+        const equippedWeapon = (window.chickenShop && typeof window.chickenShop.getEquippedWeapon === 'function')
+            ? window.chickenShop.getEquippedWeapon()
+            : 'none';
+
+        const skinPalettes = {
+            default: {
+                body: ['#ffffff', '#fff8e1', '#ffe082'],
+                bodyStroke: '#f5c044',
+                tail: '#ffffff',
+                tailStroke: '#e0e0e0',
+                wing: '#ffffff',
+                wingStroke: '#ffd54f',
+                comb: '#e53935',
+                combStroke: '#b71c1c'
+            },
+            red_fire: {
+                body: ['#ff8a65', '#e53935', '#b71c1c'],
+                bodyStroke: '#ff6d00',
+                tail: '#ff7043',
+                tailStroke: '#d84315',
+                wing: '#ff5252',
+                wingStroke: '#ffd740',
+                comb: '#ffd740',
+                combStroke: '#ff6f00'
+            },
+            black_ninja: {
+                body: ['#455a64', '#263238', '#111619'],
+                bodyStroke: '#000000',
+                tail: '#263238',
+                tailStroke: '#000000',
+                wing: '#37474f',
+                wingStroke: '#ff1744',
+                comb: '#ff1744',
+                combStroke: '#880e4f'
+            },
+            ice_blue: {
+                body: ['#e1f5fe', '#80d8ff', '#0288d1'],
+                bodyStroke: '#0277bd',
+                tail: '#b3e5fc',
+                tailStroke: '#039be5',
+                wing: '#e0f7fa',
+                wingStroke: '#4fc3f7',
+                comb: '#ffffff',
+                combStroke: '#81d4fa'
+            },
+            emerald_forest: {
+                body: ['#b9f6ca', '#43a047', '#1b5e20'],
+                bodyStroke: '#2e7d32',
+                tail: '#69f0ae',
+                tailStroke: '#1b5e20',
+                wing: '#a5d6a7',
+                wingStroke: '#ffd700',
+                comb: '#ffd700',
+                combStroke: '#f57f17'
+            },
+            golden_king: {
+                body: ['#fff9c4', '#ffd54f', '#ff8f00'],
+                bodyStroke: '#f57f17',
+                tail: '#ffe082',
+                tailStroke: '#ff8f00',
+                wing: '#fff176',
+                wingStroke: '#ff6f00',
+                comb: '#ff6f00',
+                combStroke: '#e65100'
+            },
+            galaxy_purple: {
+                body: ['#e1bee7', '#7b1fa2', '#311b92'],
+                bodyStroke: '#00e5ff',
+                tail: '#9c27b0',
+                tailStroke: '#00e5ff',
+                wing: '#ba68c8',
+                wingStroke: '#e040fb',
+                comb: '#00e5ff',
+                combStroke: '#00838f'
+            }
+        };
+        const pal = skinPalettes[equippedSkin] || skinPalettes.default;
+
         // ريش الذيل
-        ctx.fillStyle = '#ffffff';
-        ctx.strokeStyle = '#e0e0e0';
+        ctx.fillStyle = pal.tail;
+        ctx.strokeStyle = pal.tailStroke;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(-12, 0);
@@ -314,39 +396,78 @@ class ChickenPlayer {
 
         // جسم الدجاجة المستدير الممتلئ الجميل
         const bodyGrad = ctx.createRadialGradient(-2, -2, 2, 0, 0, 16);
-        bodyGrad.addColorStop(0, '#ffffff');
-        bodyGrad.addColorStop(0.7, '#fff8e1');
-        bodyGrad.addColorStop(1, '#ffe082');
+        bodyGrad.addColorStop(0, pal.body[0]);
+        bodyGrad.addColorStop(0.7, pal.body[1]);
+        bodyGrad.addColorStop(1, pal.body[2]);
 
         ctx.fillStyle = bodyGrad;
-        ctx.strokeStyle = '#f5c044';
+        ctx.strokeStyle = pal.bodyStroke;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.ellipse(0, 0, 14, 13, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
+        // بريق نجوم لسكين المجرة
+        if (equippedSkin === 'galaxy_purple') {
+            ctx.fillStyle = '#00e5ff';
+            ctx.fillRect(-6, -4, 2, 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(-2, 4, 2, 2);
+            ctx.fillRect(4, 2, 1.5, 1.5);
+        }
+
         // الجناح مع حركة الخفقان
         const wingFlap = this.isMoving ? Math.sin(this.walkCycle * 1.5) * 4 : 0;
-        ctx.fillStyle = '#ffffff';
-        ctx.strokeStyle = '#ffd54f';
+        ctx.fillStyle = pal.wing;
+        ctx.strokeStyle = pal.wingStroke;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.ellipse(-1, 1 - wingFlap, 8, 6, 0.2, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
-        // العرف الأحمر في الأعلى (Comb)
-        ctx.fillStyle = '#e53935';
-        ctx.strokeStyle = '#b71c1c';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
+        // العرف في الأعلى (Comb) أو تاج الملك / عصابة النينجا
         const combY = -12 + this.combWobble;
-        ctx.arc(3, combY, 4, 0, Math.PI * 2);
-        ctx.arc(7, combY + 2, 3.5, 0, Math.PI * 2);
-        ctx.arc(-1, combY + 2, 3.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
+        if (equippedSkin === 'golden_king') {
+            // تاج ملكي ذهبي
+            ctx.fillStyle = '#ffd700';
+            ctx.strokeStyle = '#e65100';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(-6, combY + 3);
+            ctx.lineTo(-7, combY - 5);
+            ctx.lineTo(-2, combY - 1);
+            ctx.lineTo(2, combY - 7);
+            ctx.lineTo(6, combY - 1);
+            ctx.lineTo(10, combY - 5);
+            ctx.lineTo(9, combY + 3);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+        } else {
+            ctx.fillStyle = pal.comb;
+            ctx.strokeStyle = pal.combStroke;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(3, combY, 4, 0, Math.PI * 2);
+            ctx.arc(7, combY + 2, 3.5, 0, Math.PI * 2);
+            ctx.arc(-1, combY + 2, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+        }
+
+        // عصابة رأس لسكين النينجا
+        if (equippedSkin === 'black_ninja') {
+            ctx.fillStyle = '#ff1744';
+            ctx.fillRect(-11, -9, 20, 3.5);
+            ctx.beginPath();
+            ctx.moveTo(-11, -8);
+            ctx.lineTo(-19, -11);
+            ctx.lineTo(-17, -6);
+            ctx.closePath();
+            ctx.fill();
+        }
 
         // اللغد الأحمر الصغير تحت المنقار (Wattle)
         ctx.fillStyle = '#d32f2f';
@@ -391,6 +512,86 @@ class ChickenPlayer {
             ctx.beginPath();
             ctx.arc(9.2, -4, 0.9, 0, Math.PI * 2);
             ctx.fill();
+        }
+
+        // رسم السلاح أو العتاد في يد الدجاجة
+        if (equippedWeapon && equippedWeapon !== 'none') {
+            ctx.save();
+            const handBob = this.isMoving ? Math.sin(this.walkCycle) * 1.5 : 0;
+            ctx.translate(8, 3 + handBob);
+
+            if (equippedWeapon === 'wood_sword' || equippedWeapon === 'iron_sword' || equippedWeapon === 'fire_sword') {
+                ctx.rotate(-0.55);
+                // مقبض السيف
+                ctx.fillStyle = '#5d4037';
+                ctx.fillRect(-2, -2, 4, 6);
+                ctx.fillStyle = '#ffd54f';
+                ctx.fillRect(-5, -3, 10, 2.5);
+                // نصل السيف
+                if (equippedWeapon === 'wood_sword') {
+                    ctx.fillStyle = '#a1887f';
+                    ctx.strokeStyle = '#6d4c41';
+                } else if (equippedWeapon === 'iron_sword') {
+                    ctx.fillStyle = '#cfd8dc';
+                    ctx.strokeStyle = '#607d8b';
+                } else {
+                    ctx.fillStyle = '#ff6d00';
+                    ctx.strokeStyle = '#ffd740';
+                    ctx.shadowColor = '#ff3d00';
+                    ctx.shadowBlur = 8;
+                }
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(-2, -3);
+                ctx.lineTo(-1.5, -17);
+                ctx.lineTo(0, -21);
+                ctx.lineTo(1.5, -17);
+                ctx.lineTo(2, -3);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+            } else if (equippedWeapon === 'shield_arm') {
+                ctx.fillStyle = '#1e88e5';
+                ctx.strokeStyle = '#ffd740';
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.moveTo(-5, -6);
+                ctx.lineTo(5, -6);
+                ctx.lineTo(5, 2);
+                ctx.quadraticCurveTo(0, 9, -5, 2);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+            } else if (equippedWeapon === 'magic_wand') {
+                ctx.rotate(-0.45);
+                ctx.fillStyle = '#8e24aa';
+                ctx.fillRect(-1.5, -16, 3, 18);
+                ctx.fillStyle = '#ffd740';
+                ctx.shadowColor = '#ffea00';
+                ctx.shadowBlur = 8;
+                ctx.beginPath();
+                ctx.arc(0, -17, 4, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (equippedWeapon === 'golden_bow') {
+                ctx.strokeStyle = '#ffb300';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                ctx.arc(-2, -2, 10, -Math.PI * 0.45, Math.PI * 0.45);
+                ctx.stroke();
+                ctx.strokeStyle = '#eceff1';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(0, -11);
+                ctx.lineTo(0, 7);
+                ctx.stroke();
+                ctx.strokeStyle = '#8d6e63';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(-2, -2);
+                ctx.lineTo(11, -2);
+                ctx.stroke();
+            }
+            ctx.restore();
         }
 
         // تأثير فقاعة الدرع الواقي
