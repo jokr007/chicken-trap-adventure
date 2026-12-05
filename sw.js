@@ -1,5 +1,5 @@
-// إعدادات كاش اللعبة الأصلية PWA للتشغيل السلس دون إنترنت (إصدار متوافق v22 - جاهز لمراجعة AdSense)
-const CACHE_NAME = 'chicken-game-v22';
+// إعدادات كاش اللعبة الأصلية PWA للتشغيل السلس دون إنترنت (إصدار متوافق v23 - إضافة رمز التحقق AdSense في head)
+const CACHE_NAME = 'chicken-game-v23';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
