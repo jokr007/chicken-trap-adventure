@@ -8,8 +8,6 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7109468486527527"
-         crossorigin="anonymous"></script>
     <style>
         .contact-page-body {
             background: radial-gradient(circle at center, #232733 0%, #12141c 100%);
@@ -280,7 +278,7 @@
                 <div class="info-card-icon">📧</div>
                 <div class="info-card-content">
                     <h3>البريد الإلكتروني المباشر</h3>
-                    <p>للاستفسارات الإدارية، إعلانات AdSense، وشحن الجوائز:</p>
+                    <p>للاستفسارات والملاحظات التقنية المتعلقة باللعبة:</p>
                     <a href="mailto:nourdinmoutawakil59@gmail.com">nourdinmoutawakil59@gmail.com</a>
                 </div>
             </div>
@@ -289,7 +287,7 @@
                 <div class="info-card-icon">⚡</div>
                 <div class="info-card-content">
                     <h3>سرعة الاستجابة والدعم</h3>
-                    <p>نراجع جميع الرسائل وطلبات اللاعبين بعناية، ومتوسط الرد يتراوح بين <strong>24 إلى 48 ساعة</strong> كحد أقصى.</p>
+                    <p>نحاول مراجعة الرسائل والرد عليها عند التمكن. لا نضمن مدة محددة للرد.</p>
                 </div>
             </div>
 
@@ -382,33 +380,29 @@
     </div>
 
     <script>
-        document.getElementById('contactForm')?.addEventListener('submit', function(e) {
-            e.preventDefault();
+        document.getElementById('contactForm')?.addEventListener('submit', function (event) {
+            event.preventDefault();
             const name = document.getElementById('senderName').value.trim();
             const email = document.getElementById('senderEmail').value.trim();
             const type = document.getElementById('inquiryType').value;
             const subject = document.getElementById('senderSubject').value.trim();
             const message = document.getElementById('senderMessage').value.trim();
-
             const feedback = document.getElementById('contactFormFeedback');
             const submitBtn = document.getElementById('btnSubmitContact');
+            const mailSubject = '[مغامرة كوكو] ' + subject;
+            const mailBody = 'الاسم: ' + name + '\nالبريد: ' + email + '\nنوع الاستفسار: ' + type + '\n\nالرسالة:\n' + message;
+            const mailto = 'mailto:nourdinmoutawakil59@gmail.com?subject=' + encodeURIComponent(mailSubject) + '&body=' + encodeURIComponent(mailBody);
 
-            submitBtn.disabled = true;
-            submitBtn.innerText = 'جاري المعالجة والتجهيز... ⏳';
-
-            setTimeout(() => {
-                feedback.className = 'form-feedback success';
-                feedback.innerHTML = `
-                    ✅ شكراً لك يا <strong>${name}</strong>! تم تجهيز واستلام رسالتك بنجاح.<br>
-                    سيتم مراجعة استفسارك والرد على بريدك <strong>${email}</strong> خلال 24 - 48 ساعة.<br>
-                    <a href="mailto:nourdinmoutawakil59@gmail.com?subject=${encodeURIComponent('[مغامرة كوكو] ' + subject)}&body=${encodeURIComponent('الاسم: ' + name + '\nالبريد: ' + email + '\nالنوع: ' + type + '\n\nنص الرسالة:\n' + message)}" style="display:inline-block; margin-top:8px; color:#fff; text-decoration:underline;">
-                        📩 يمكنك أيضاً فتح بريدك وإرسال نسخة مباشرة بنقرة واحدة هنا إذا أردت
-                    </a>
-                `;
-                submitBtn.disabled = false;
-                submitBtn.innerText = '✉️ إرسال رسالة أخرى';
-                document.getElementById('contactForm').reset();
-            }, 800);
+            feedback.className = 'form-feedback success';
+            feedback.textContent = 'لم يتم إرسال الرسالة من الموقع. سيتم فتح تطبيق البريد لديك لإرسالها بنفسك. إذا لم يفتح، راسلنا مباشرة على nourdinmoutawakil59@gmail.com.';
+            const link = document.createElement('a');
+            link.href = mailto;
+            link.textContent = 'فتح تطبيق البريد لإرسال الرسالة';
+            link.style.cssText = 'display:inline-block;margin-top:8px;color:#fff;text-decoration:underline;';
+            feedback.appendChild(document.createElement('br'));
+            feedback.appendChild(link);
+            submitBtn.disabled = false;
+            submitBtn.innerText = '✉️ تجهيز رسالة عبر البريد أخرى';
         });
     </script>
 </body>

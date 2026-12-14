@@ -18,6 +18,12 @@
     <link rel="apple-touch-icon" href="icon-192.png">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7109468486527527"
          crossorigin="anonymous"></script>
+
+    <style>
+      #navBtnAuth, #btnStartAuth, #btnStartReferral, #navBtnReferral,
+      #btnStoreOpenReferral, #btnFreeShieldWithAd, #btnReviveWithAd,
+      #btnDoubleScoreWithAd, #btnStoreWatchAd { display: none !important; }
+    </style>
 </head>
 <body>
 
@@ -28,7 +34,7 @@
                 <span class="brand-avatar">🐔</span>
                 <div class="brand-text-group">
                     <div class="brand-title">مغامرة كوكو والأفخاخ</div>
-                    <div class="brand-tag">النسخة الرسمية 2026 🎮</div>
+                    <div class="brand-tag">لعبة متصفح مجانية 🎮</div>
                 </div>
             </div>
 
@@ -59,9 +65,9 @@
                     <span class="nav-icon">🌐</span>
                     <span>مواقع التواصل</span>
                 </button>
-                <button class="nav-item-btn nav-btn-partners" id="navBtnPartners" title="شركاء الألعاب والمنصات الرسمية">
+                <button class="nav-item-btn nav-btn-partners" id="navBtnPartners" title="روابط منصات الألعاب">
                     <span class="nav-icon">🤝</span>
-                    <span>شركاء الألعاب</span>
+                    <span>منصات الألعاب</span>
                 </button>
                 <button class="nav-item-btn" id="navBtnContact" title="اتصل بنا والدعم الفني">
                     <span class="nav-icon">✉️</span>
@@ -69,7 +75,7 @@
                 </button>
                 <button class="nav-item-btn nav-btn-winners" id="navBtnWinners">
                     <span class="nav-icon">🏆</span>
-                    <span>لوحة الفائزين</span>
+                    <span>نتيجتك المحلية</span>
                 </button>
                 <button class="nav-item-btn" id="navBtnGames">
                     <span class="nav-icon">🕹️</span>
@@ -79,22 +85,9 @@
                     <span class="nav-icon">🎨</span>
                     <span>متجر السكينات</span>
                 </button>
-                <!-- تم إخفاء متجر القسائم وسحب الأرباح مؤقتاً
-                <button class="nav-item-btn" id="navBtnVouchers">
-                    <span class="nav-icon">🎁</span>
-                    <span>متجر القسائم</span>
-                </button>
-                -->
-                <button class="nav-item-btn nav-btn-referral" id="navBtnReferral">
-                    <span class="nav-icon">👥</span>
-                    <span>ادعُ أصدقاءك (+500⭐)</span>
-                </button>
-                <!--
-                <button class="nav-item-btn nav-btn-withdraw" id="navBtnWithdraw">
-                    <span class="nav-icon">💸</span>
-                    <span>سحب الأرباح</span>
-                </button>
-                -->
+                
+                
+                
                 <button class="nav-item-btn nav-btn-highlight" id="navBtnSubscribe">
                     <span class="nav-icon">📺</span>
                     <span>تابعنا على يوتيوب</span>
@@ -124,18 +117,18 @@
                      data-full-width-responsive="true"></ins>
             </div>
 
-            <!-- شريط التيكر المتحرك المباشر لقائمة الفائزين والمكافآت (Live Winners Ticker) -->
+            <!-- شريط يعرض نتيجة اللاعب الحالية على جهازه -->
             <div class="winners-ticker-wrap" id="winnersTickerWrap">
                 <div class="winners-ticker-badge" onclick="window.winnersBoardManager && window.winnersBoardManager.openModal()">
                     <span class="pulse-indicator"></span>
-                    🏆 أبطال المكافآت:
+                    🎮 نتيجتك الحالية:
                 </div>
                 <div class="winners-ticker-viewport" onclick="window.winnersBoardManager && window.winnersBoardManager.openModal()">
                     <div class="winners-ticker-track" id="winnersTickerContent">
                         <!-- يتم تعبئتها ديناميكياً بواسطة WinnersBoardManager -->
                     </div>
                 </div>
-                <button class="winners-ticker-btn" id="btnTickerOpenBoard" title="عرض لوحة الفائزين الكاملة">
+                <button class="winners-ticker-btn" id="btnTickerOpenBoard" title="عرض نتيجتك المحلية">
                     اللوحة 🏆
                 </button>
             </div>
@@ -172,7 +165,7 @@
                         <span id="hudEggs" style="color: #ffd54f;">🥚 0 / 3</span>
                     </div>
                     <div class="hud-actions">
-                        <button id="btnOpenWinnersBoard" class="hud-winners-badge" title="لوحة الفائزين والمكافآت المباشرة">
+                        <button id="btnOpenWinnersBoard" class="hud-winners-badge" title="نتيجتك المحلية المباشرة">
                             🏆 الفائزون
                         </button>
                         <button id="btnOpenMiniGames" class="hud-winners-badge" title="5 ألعاب أركيد إضافية لجمع النقاط">
@@ -181,14 +174,7 @@
                         <button id="btnOpenShop" class="hud-voucher-badge" title="متجر سكينات الدجاجة والأسلحة">
                             🎨 السكينات والأسلحة
                         </button>
-                        <!-- تم إخفاء أزرار السحب والقسائم مؤقتاً
-                        <button id="btnOpenWithdrawalModal" class="hud-withdraw-badge" title="سحب الأرباح عبر ماستر كارد أو باي بال أو البنوك">
-                            💸 سحب الأرباح
-                        </button>
-                        <button id="btnOpenVoucherStore" class="hud-voucher-badge" title="متجر شحن فري فاير وببجي وإي فوتبول وكلاش وكود">
-                            🎁 قسائم الألعاب
-                        </button>
-                        -->
+                        
                         <!-- تم إخفاء زر الأرباح التجريبي من الواجهة العامة للامتثال لسياسات AdSense
                         <button id="btnMonetization" class="hud-earnings-badge" title="لوحة الأرباح وإعدادات الإعلانات">
                             💰 <span id="adEarningsDisplay">$0.00</span>
@@ -348,7 +334,7 @@
                     <span>مغامرة كوكو والأفخاخ</span>
                 </div>
                 <p class="footer-brand-desc">
-                    لعبة متصفح ويب تفاعلية مجانية 100% لتفادي الأفخاخ وجمع البيض الذهبي وفتح السكينات والأسلحة الممتعة للدجاجة كوكو. تجربة آمنة ومتوافقة مع الحواسيب وكافة شاشات الهواتف.
+                    لعبة متصفح مجانية لتفادي الأفخاخ وجمع البيض الذهبي وفتح المظاهر والأسلحة الافتراضية لشخصية كوكو، مع دعم الحاسوب والهواتف.
                 </p>
                 <div class="footer-contact-inline">
                     <span>📧 التواصل الإداري:</span>
@@ -362,16 +348,17 @@
                     <li><a href="privacy.html" id="linkFooterPrivacy" class="footer-nav-link">📄 سياسة الخصوصية (Privacy Policy)</a></li>
                     <li><a href="terms.html" id="linkFooterTerms" class="footer-nav-link">📜 اتفاقية الاستخدام (Terms of Service)</a></li>
                     <li><a href="contact.html" id="linkFooterContact" class="footer-nav-link">✉️ اتصل بنا والدعم الفني (Contact Us)</a></li>
-                    <li><a href="#about" id="linkFooterAbout" class="footer-nav-link">ℹ️ من نحن (About Us)</a></li>
+                    <li><a href="about.html" id="linkFooterAbout" class="footer-nav-link">ℹ️ من نحن (About Us)</a></li>
+                    <li><a href="guide.html" class="footer-nav-link">📘 دليل اللعب والنصائح</a></li>
                 </ul>
             </div>
 
             <div class="footer-col-links">
                 <h4 class="footer-col-title">🎮 أقسام وخدمات الموقع</h4>
                 <ul class="footer-links-list">
-                    <li><a href="#" id="linkFooterPartners" class="footer-nav-link">🤝 شركاء الألعاب والمنصات</a></li>
+                    <li><a href="#" id="linkFooterPartners" class="footer-nav-link">🤝 منصات الألعاب والمنصات</a></li>
                     <li><a href="#" id="linkFooterShop" class="footer-nav-link" onclick="event.preventDefault(); window.chickenShop && window.chickenShop.openShop();">🎨 متجر السكينات والأسلحة</a></li>
-                    <!-- <li><a href="#" id="linkFooterVouchers" class="footer-nav-link">🎁 متجر قسائم الشحن</a></li> -->
+                    
                     <li><a href="#" id="linkFooterWinners" class="footer-nav-link">🏆 لوحة الشرف والفائزين</a></li>
                     <li><a href="#" id="linkFooterSocial" class="footer-nav-link">🌐 قنوات التواصل الرسمية</a></li>
                 </ul>
@@ -380,14 +367,9 @@
 
         <div class="legal-footer-bottom">
             <div class="copyright-text">
-                جميع الحقوق محفوظة © 2026 <strong>لعبة مغامرة كوكو والأفخاخ</strong> (Chicken Trap Adventure). المطوّر والناشر: Nourdin Moutawakil.
+                © 2026 <strong>لعبة مغامرة كوكو والأفخاخ</strong> (Chicken Trap Adventure).
             </div>
-            <div class="footer-compliance-badges">
-                <span class="compliance-badge">🔒 اتصال مشفر SSL</span>
-                <span class="compliance-badge">🛡️ جدار حماية WAF</span>
-                <span class="compliance-badge">✅ متوافق مع سياسات Google AdSense</span>
             </div>
-        </div>
     </footer>
 
     <!-- نافذة البداية Start Modal -->
@@ -418,10 +400,10 @@
             </div>
             <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
                 <button id="btnStartPartners" class="btn-action" style="background: linear-gradient(135deg, #1565c0, #0d47a1); font-size: 0.95rem; padding: 10px 16px;">
-                    🤝 شركاء الألعاب الرسميون (Gaming Partners)
+                    🤝 روابط منصات الألعاب
                 </button>
                 <button id="btnStartWinners" class="btn-action" style="background: linear-gradient(135deg, #d97706, #b45309); font-size: 0.95rem; padding: 10px 16px;">
-                    🏆 قائمة الفائزين والمكافآت
+                    🎮 نتيجتك داخل اللعبة
                 </button>
                 <button id="btnStartMiniGames" class="btn-action" style="background: linear-gradient(135deg, #0288d1, #01579b); font-size: 1rem; padding: 10px 18px;">
                     🕹️ ألعاب أخرى إضافية (14 لعبة جديدة!)
@@ -429,22 +411,10 @@
                 <button id="btnStartShop" class="btn-action" style="background: linear-gradient(135deg, #7b1fa2, #4a148c); font-size: 1rem; padding: 10px 18px;">
                     🎨 متجر السكينات والأسلحة (كوكو شوب)
                 </button>
-                <!-- تم إخفاء أزرار السحب والقسائم مؤقتاً
-                <button id="btnStartWithdrawal" class="btn-action" style="background: linear-gradient(135deg, #00897b, #004d40); font-size: 0.95rem; padding: 10px 16px;">
-                    💸 سحب كاش وبنوك (Mastercard / PayPal / البنوك)
-                </button>
-                <button id="btnStartVoucherStore" class="btn-action" style="background: linear-gradient(135deg, #7b1fa2, #4a148c); font-size: 1rem; padding: 10px 18px;">
-                    🎁 متجر شحن الألعاب (FF, PUBG, eFootball, Clash, COD)
-                </button>
-                -->
-                <button id="btnStartReferral" class="btn-action" style="background: linear-gradient(135deg, #8e24aa, #5e35b1); font-size: 0.95rem; padding: 10px 16px;">
-                    👥 ادعُ أصدقاءك واربح 500 نقطة ⭐
-                </button>
+                
+                
                 <button id="btnStartSubscribe" class="btn-action" style="background: linear-gradient(135deg, #e53935, #b71c1c); font-size: 0.95rem; padding: 10px 16px;">
                     📺 تابع قناتنا على يوتيوب
-                </button>
-                <button id="btnFreeShieldWithAd" class="btn-secondary" style="border-color:#ffd700; color:#ffd700; font-size: 0.95rem;">
-                    🛡️ الحصول على درع حماية مجاني
                 </button>
             </div>
             <div style="margin-top: 6px; display: flex; gap: 8px; justify-content: center; width: 100%;">
@@ -523,11 +493,7 @@
                 البيض المجموع: <strong id="winEggs" style="color:#ffd54f;">3 / 3</strong><br>
                 النقاط المحققة: <strong id="winScore" style="color:#ffca28;">0</strong>
             </p>
-            <div style="margin: 10px 0;">
-                <button id="btnDoubleScoreWithAd" class="btn-rewarded-ad" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
-                    ✨ مضاعفة نقاط المرحلة x2 💰
-                </button>
-            </div>
+            
             <div class="btn-group">
                 <button id="btnNextLevel" class="btn-action">المرحلة التالية ⏩</button>
                 <button id="btnWinLevelSelect" class="btn-secondary">📋 اختيار مرحلة</button>
@@ -545,11 +511,7 @@
                 النقاط المحققة: <strong id="loseScore">0</strong>
             </p>
             <!-- زر النجاة واستكمال اللعب -->
-            <div style="margin: 10px 0;">
-                <button id="btnReviveWithAd" class="btn-rewarded-ad" style="background: linear-gradient(135deg, #10b981, #059669);">
-                    ❤️ فرصة نجاة واستعادة المحاولات
-                </button>
-            </div>
+            
 
             <div class="btn-group">
                 <button id="btnRetryLevel" class="btn-action">🔄 المحاولة مجدداً</button>
@@ -573,130 +535,22 @@
         </div>
     </div>
 
-    <!-- نافذة الإعلان التفاعلي بمكافأة (Rewarded Video Ad Modal) -->
-    <div id="rewardedAdModal" class="modal-overlay">
-        <div class="modal-content" style="max-width: 580px;">
-            <div class="ad-video-mockup">
-                <div class="ad-timer-pill">
-                    ⏱️ ينتهي بعد: <span id="adTimerCount">5</span> ثوانٍ
-                </div>
-                <div style="font-size: 3.5rem; animation: bounce 1.2s infinite alternate;">🎁</div>
-                <div style="font-size: 1.25rem; font-weight: 900; color: #fff; margin-top: 8px;">
-                    إعلان تجاري مدعوم
-                </div>
-                <div style="font-size: 0.95rem; color: #cfd8dc; max-width: 80%;">
-                    استمتع بأقوى العروض الحصرية لدعم استمرار اللعبة مجاناً!
-                </div>
-                <div class="ad-progress-container">
-                    <div id="adProgressBar" class="ad-progress-bar"></div>
-                </div>
-            </div>
-
-            <div style="background: rgba(0,0,0,0.3); padding: 12px; border-radius: 12px; width: 100%;">
-                <div style="color: #90a4ae; font-size: 0.9rem;">المكافأة التي ستحصل عليها:</div>
-                <div id="adRewardDescription" style="color: #ffd54f; font-size: 1.15rem; font-weight: 800; margin-top: 4px;">
-                    ❤️ استعادة كامل القلوب!
-                </div>
-            </div>
-
-            <button id="btnCloseAd" class="btn-action" style="width: 100%; justify-content: center;">
-                انتظر انتهاء الإعلان...
-            </button>
-        </div>
-    </div>
-
-    <!-- نافذة الإعلان البيني (Interstitial Ad Modal) -->
-    <div id="interstitialAdModal" class="modal-overlay">
-        <div class="modal-content" style="max-width: 540px;">
-            <div class="ad-banner-badge" style="position:static; margin-bottom:8px;">إعلان بين المراحل (Interstitial)</div>
-            <div style="font-size: 3rem;">🌟</div>
-            <h2 class="modal-title gold">عروض الرعاة الرسميين</h2>
-            <p class="modal-text">
-                شكراً للعبك معنا! الإعلانات تدعم المطور وتتيح إضافة مستويات جديدة مجانية باستمرار.
-            </p>
-            <div class="stats-grid">
-                <div class="stat-box">
-                    <div class="stat-box-value">🚀</div>
-                    <div class="stat-box-label">تطبيق مجاني</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-box-value">⚡</div>
-                    <div class="stat-box-label">سرعة وأداء عالي</div>
-                </div>
-            </div>
-            <div class="btn-group" style="width: 100%;">
-                <button id="btnSkipInterstitial" class="btn-action" style="width: 100%; justify-content: center;">
-                    يمكن التخطي بعد (<span id="interstitialTimer">3</span>) ثوانٍ...
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- نافذة الإعلان المنبثق الإلزامي الدوري كل 10 دقائق مع مكافأة 500 نقطة (Mandatory Pop-up Ad Modal) -->
-    <div id="mandatoryPopAdModal" class="modal-overlay" style="display: none; z-index: 10000;">
-        <div class="modal-content" style="max-width: 560px; text-align: center; border: 2px solid rgba(255, 215, 0, 0.6); box-shadow: 0 10px 40px rgba(0,0,0,0.85); background: linear-gradient(180deg, #181b26 0%, #0d0f17 100%);">
-            <div class="ad-banner-badge" style="position:static; margin-bottom:12px; background: linear-gradient(135deg, #ff9800, #e65100); color: #fff; font-size: 0.95rem; padding: 6px 16px;">
-                📢 إعلان دوري (كل 10 دقائق) + مكافأة مجانية 🎁
-            </div>
-
-            <div class="ad-video-mockup" style="height: 220px; background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%); border: 1px solid rgba(255,255,255,0.15); border-radius: 14px; margin-bottom: 14px; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                <div class="ad-timer-pill" style="position: absolute; top: 12px; left: 12px; background: rgba(0,0,0,0.85); border: 1px solid #ffd700; color: #ffd700; padding: 5px 14px; border-radius: 20px; font-weight: 800; font-size: 0.92rem;">
-                    ⏱️ ينتهي بعد: <span id="mandatoryAdCount">5</span> ثوانٍ
-                </div>
-
-                <!-- حاوية إعلانات جوجل أدسنس أو الإعلان الافتراضي -->
-                <ins class="adsbygoogle"
-                     style="display:block; width:100%; height:100%; position:absolute; top:0; left:0;"
-                     data-ad-client="ca-pub-7109468486527527"
-                     data-ad-slot="5544332211"
-                     data-ad-format="rectangle"
-                     data-full-width-responsive="true"></ins>
-
-                <div style="font-size: 3.2rem; animation: bounce 1s infinite alternate;">🎮✨</div>
-                <div style="font-size: 1.25rem; font-weight: 900; color: #fff; margin-top: 6px;">
-                    أفضل ألعاب وتحديات الويب لعام 2026!
-                </div>
-                <div style="font-size: 0.88rem; color: #94a3b8; max-width: 85%; margin-top: 4px;">
-                    اجمع النقاط والبيض الذهبي يومياً وافتح أقوى السكينات والأسلحة داخل اللعبة!
-                </div>
-
-                <div class="ad-progress-container" style="position: absolute; bottom: 0; left: 0; right: 0; height: 6px; background: rgba(255,255,255,0.15);">
-                    <div id="mandatoryAdProgressBar" class="ad-progress-bar" style="height: 100%; width: 0%; background: linear-gradient(90deg, #ff9800, #4caf50); transition: width 0.3s ease;"></div>
-                </div>
-            </div>
-
-            <div style="background: rgba(255, 215, 0, 0.08); border: 1px dashed rgba(255, 215, 0, 0.4); padding: 12px 16px; border-radius: 12px; width: 100%; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between;">
-                <div style="text-align: right;">
-                    <div style="color: #cbd5e1; font-size: 0.85rem;">مكافأة المشاهدة الإلزامية:</div>
-                    <div style="color: #ffd54f; font-size: 1.15rem; font-weight: 900; margin-top: 2px;">
-                        💰 +500 نقطة مجانية فورية!
-                    </div>
-                </div>
-                <div style="font-size: 2rem;">🏆</div>
-            </div>
-
-            <button id="btnClaimMandatoryAd" class="btn-action" style="width: 100%; justify-content: center; font-size: 1.05rem; padding: 14px 18px; border-radius: 10px; background: #64748b; color: #fff; cursor: not-allowed; opacity: 0.6;" disabled>
-                ⏳ يرجى الانتظار (5 ثوانٍ)...
-            </button>
-        </div>
-    </div>
-
-    <!-- نافذة قائمة الفائزين والمكافآت (Winners & Rewards Board Modal) -->
+    <!-- نافذة نتيجتك المحلية -->
     <div id="winnersBoardModal" class="modal-overlay" style="display: none; z-index: 10000;">
         <div class="modal-content winners-board-modal-content">
             <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
                 <div style="display: flex; align-items: center; gap: 8px;">
                     <span style="font-size: 1.8rem;">🏆</span>
-                    <h2 class="modal-title gold" style="font-size: 1.5rem; margin: 0;">لوحة الفائزين والمكافآت</h2>
+                    <h2 class="modal-title gold" style="font-size: 1.5rem; margin: 0;">نتيجتك المحلية</h2>
                 </div>
                 <button id="btnCloseWinnersBoardHeader" class="btn-secondary" style="padding: 6px 14px; font-size: 0.9rem;">✕ إغلاق</button>
             </div>
 
             <p class="modal-text" style="font-size: 0.9rem; color: #b0bec5; margin: 8px 0 14px 0; text-align: right; width: 100%;">
-                قائمة شرف أفضل وأمهر اللاعبين المتصدرين لعام 2026. حقق نقاطاً أعلى عبر جمع البيض واجتياز المراحل ومشاهدة الإعلانات لتحصد الجوائز الكبرى!
+                هذه نتيجة اللعب المحفوظة على جهازك الحالي فقط. لا يوجد ترتيب عالمي أو جوائز خارج اللعبة في هذه النسخة.
             </p>
 
-            <!-- بطاقة مركز اللاعب الحالي (أنت) -->
+            <!-- بطاقة نتيجتك الحالية -->
             <div class="current-player-rank-card" id="currentPlayerRankCard">
                 <div class="player-rank-badge" id="myRankBadge">#--</div>
                 <div class="player-rank-info">
@@ -707,7 +561,7 @@
                     <div class="player-rank-score" id="myPlayerScoreDisplay">0 نقطة</div>
                 </div>
                 <div class="player-rank-prize" id="myEligiblePrizeDisplay">
-                    🎁 الجائزة المؤهلة: في انتظار كسر الأرقام!
+                    🎮 الميزة داخل اللعبة: في انتظار كسر الأرقام!
                 </div>
             </div>
 
@@ -857,442 +711,8 @@
         </div>
     </div>
 
-    <!-- أرشفة وإخفاء نوافذ القسائم وسحب الأرباح مؤقتاً (الكود محفوظ بالكامل داخل template) -->
-    <template id="archivedRewardsModals" style="display: none;">
-    <!-- نافذة متجر استبدال النقاط بقسائم شحن الألعاب (Voucher Store Modal) -->
-    <div id="voucherStoreModal" class="modal-overlay">
-        <div class="modal-content" style="max-width: 680px; max-height: 90vh; overflow-y: auto;">
-            <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
-                <h2 class="modal-title gold" style="font-size: 1.6rem;">🎁 متجر قسائم شحن الألعاب</h2>
-                <button id="btnCloseVoucherStore" class="btn-secondary" style="padding: 6px 14px; font-size: 0.9rem;">✕ إغلاق</button>
-            </div>
-
-            <!-- رصيد النقاط الحالي للاعب -->
-            <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px 20px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
-                <div>
-                    <span style="color: #90a4ae; font-size: 0.9rem;">رصيد نقاطك المتوفر للشحن:</span>
-                    <div style="font-size: 1.6rem; font-weight: 900; color: #ffd54f;">
-                        💰 <span id="voucherStorePlayerScore">0</span> نقطة
-                    </div>
-                </div>
-                <div style="color: #4caf50; font-weight: 800; font-size: 0.9rem; text-align: left;">
-                    ✨ العب واجمع البيض<br>أو شاهد إعلانات لربح النقاط
-                </div>
-            </div>
-
-            <!-- شريط المكافأة السريعة: إعلان = نقاط إضافية للشحن -->
-            <div class="store-ad-bonus-box">
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <span style="font-size: 1.8rem;">📺</span>
-                    <div style="text-align: right;">
-                        <div style="font-weight: 800; color: #fff; font-size: 0.95rem;">هل تنقصك نقاط لاستبدال القسيمة؟</div>
-                        <div style="font-size: 0.8rem; color: #b0bec5;">شاهد إعلاناً قصيراً واحصل على <strong>+2,500 نقطة</strong> فوراً!</div>
-                    </div>
-                </div>
-                <button id="btnStoreWatchAd" class="btn-action" style="font-size: 0.9rem; padding: 8px 16px; white-space: nowrap;">
-                    شاهد واربح 2,500+ 💎
-                </button>
-            </div>
-
-            <!-- شريط دعوة الأصدقاء داخل المتجر: ادعُ صديقاً = 500 نقطة -->
-            <div style="background: linear-gradient(135deg, rgba(142, 36, 170, 0.25), rgba(94, 53, 177, 0.25)); border: 1px solid rgba(171, 71, 188, 0.45); border-radius: 12px; padding: 10px 16px; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px;">
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <span style="font-size: 1.8rem;">👥</span>
-                    <div style="text-align: right;">
-                        <div style="font-weight: 800; color: #e1bee7; font-size: 0.95rem;">ادعُ أصدقاءك واشحن مجاناً!</div>
-                        <div style="font-size: 0.8rem; color: #b0bec5;">اربح <strong>+500 نقطة</strong> عن كل صديق ينضم للعبة عبر رابطك.</div>
-                    </div>
-                </div>
-                <button id="btnStoreOpenReferral" class="btn-action" style="background: linear-gradient(135deg, #ab47bc, #7b1fa2); font-size: 0.85rem; padding: 8px 14px; white-space: nowrap;">
-                    ادعُ واربح 👥
-                </button>
-            </div>
-
-            <!-- تبويبات التصفية للألعاب -->
-            <div class="voucher-tabs">
-                <button class="voucher-tab-btn active" data-tab="all">الكل (All)</button>
-                <button class="voucher-tab-btn" data-tab="withdraw_nav" style="border-color: #00e676; color: #00e676; font-weight: 900;">💸 سحب كاش وبنوك</button>
-                <button class="voucher-tab-btn" data-tab="freefire">🔥 فري فاير</button>
-                <button class="voucher-tab-btn" data-tab="pubg">🪖 ببجي (UC)</button>
-                <button class="voucher-tab-btn" data-tab="efootball">⚽ إي فوتبول</button>
-                <button class="voucher-tab-btn" data-tab="clash">⚔️ كلاش</button>
-                <button class="voucher-tab-btn" data-tab="codm">🎯 كول أوف ديوتي</button>
-                <button class="voucher-tab-btn" data-tab="googleplay">🎁 بطاقات Google</button>
-                <button class="voucher-tab-btn" data-tab="history" style="border-color: #ffd700; color: #ffd700;">📜 سجل قسائمي</button>
-            </div>
-
-            <!-- شبكة كروت القسائم -->
-            <div id="voucherGrid" class="voucher-grid">
-                <!-- يتم التوليد عبر js/vouchers.js -->
-            </div>
-
-            <!-- قسم سجل القسائم السابقة -->
-            <div id="voucherHistorySection" style="display: none; width: 100%;">
-                <h3 style="color: #ffd700; font-size: 1.1rem; margin-bottom: 10px; text-align: right;">سجل القسائم والرموز المستردة:</h3>
-                <div id="voucherHistoryList"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- نافذة سحب الأرباح والأموال الحقيقي (Real Cash Withdrawal Modal) -->
-    <div id="withdrawalModal" class="modal-overlay">
-        <div class="modal-content" style="max-width: 680px; max-height: 92vh; overflow-y: auto;">
-            <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <span style="font-size: 2rem;">💸</span>
-                    <div>
-                        <h2 class="modal-title gold" style="font-size: 1.55rem; text-align: right; margin: 0;">سحب الأرباح والأموال الحقيقي</h2>
-                        <div style="font-size: 0.8rem; color: #b0bec5; text-align: right;">ماستر كارد • باي بال • تحويل بنكي لكافة البنوك</div>
-                    </div>
-                </div>
-                <button id="btnCloseWithdrawModal" class="btn-secondary" style="padding: 6px 14px; font-size: 0.9rem;">✕ إغلاق</button>
-            </div>
-
-            <!-- رصيد النقاط المعادل بالدولار -->
-            <div class="withdraw-balance-banner">
-                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-                    <div>
-                        <span style="color: #b0bec5; font-size: 0.85rem;">رصيدك القابل للسحب:</span>
-                        <div style="font-size: 1.6rem; font-weight: 900; color: #ffd54f;">
-                            💰 <span id="withdrawPlayerScore">0</span> <span style="font-size: 1rem; color: #cfd8dc;">نقطة</span>
-                        </div>
-                    </div>
-                    <div style="text-align: left;">
-                        <span style="color: #81c784; font-size: 0.85rem; font-weight: 700;">القيمة النقدية الحقيقية:</span>
-                        <div id="withdrawPlayerUSD" style="font-size: 1.8rem; font-weight: 900; color: #00e676;">
-                            $0.00
-                        </div>
-                    </div>
-                </div>
-                <div class="withdraw-rate-badge">
-                    <span>💵 50,000 نقطة = 1.00$ USD</span>
-                    <span>⚡ رسوم السحب: 0% مجاناً</span>
-                    <span>⏱️ المعالجة: خلال 24 - 48 ساعة</span>
-                </div>
-            </div>
-
-            <!-- تبويبات نافذة السحب -->
-            <div class="withdraw-tabs">
-                <button type="button" class="withdraw-tab-btn active" id="tabWithdrawFormBtn">
-                    💸 تقديم طلب سحب جديد
-                </button>
-                <button type="button" class="withdraw-tab-btn" id="tabWithdrawHistBtn">
-                    📜 سجل طلبات السحب الخاصة بي
-                </button>
-            </div>
-
-            <!-- 1. قسم نموذج السحب -->
-            <div id="withdrawFormSection" style="width: 100%;">
-                <!-- اختيار طريقة السحب -->
-                <div style="text-align: right; margin-bottom: 8px;">
-                    <label style="font-size: 0.95rem; font-weight: 800; color: #ffd54f;">
-                        1️⃣ اختر طريقة استلام الأرباح:
-                    </label>
-                </div>
-
-                <div class="withdrawal-methods-grid">
-                    <!-- كارت ماستر كارد -->
-                    <div class="withdrawal-method-card active" data-method="mastercard">
-                        <div class="method-card-header">
-                            <span class="method-card-icon">💳</span>
-                            <span class="method-popular-badge">الأكثر طلباً 🔥</span>
-                        </div>
-                        <div class="method-card-title">بطاقة ماستر كارد / فيزا</div>
-                        <div class="method-card-sub">Mastercard Direct Card Payout</div>
-                        <div class="method-card-fee">الحد الأدنى: <strong>$10</strong></div>
-                    </div>
-
-                    <!-- باي بال -->
-                    <div class="withdrawal-method-card" data-method="paypal">
-                        <div class="method-card-header">
-                            <span class="method-card-icon">🅿️</span>
-                            <span class="method-fast-badge">تحويل فوري ⚡</span>
-                        </div>
-                        <div class="method-card-title">باي بال (PayPal)</div>
-                        <div class="method-card-sub">Instant PayPal USD Transfer</div>
-                        <div class="method-card-fee">الحد الأدنى: <strong>$5</strong></div>
-                    </div>
-
-                    <!-- تحويل بنكي مباشر -->
-                    <div class="withdrawal-method-card" data-method="bank">
-                        <div class="method-card-header">
-                            <span class="method-card-icon">🏦</span>
-                            <span class="method-bank-badge">حساب بنكي 🏛️</span>
-                        </div>
-                        <div class="method-card-title">التحويل البنكي (IBAN)</div>
-                        <div class="method-card-sub">Local & International Wire</div>
-                        <div class="method-card-fee">الحد الأدنى: <strong>$25</strong></div>
-                    </div>
-
-                    <!-- بنوك ومحافظ إلكترونية أخرى -->
-                    <div class="withdrawal-method-card" data-method="other">
-                        <div class="method-card-header">
-                            <span class="method-card-icon">🌐</span>
-                            <span class="method-wallet-badge">محافظ وبنوك 📱</span>
-                        </div>
-                        <div class="method-card-title">بايونير / وايز / كاش</div>
-                        <div class="method-card-sub">Payoneer, Wise & Wallets</div>
-                        <div class="method-card-fee">الحد الأدنى: <strong>$5</strong></div>
-                    </div>
-                </div>
-
-                <!-- اختيار المبلغ المراد سحبه -->
-                <div style="text-align: right; margin-top: 14px; margin-bottom: 8px;">
-                    <label style="font-size: 0.95rem; font-weight: 800; color: #ffd54f;">
-                        2️⃣ حدد مبلغ السحب بالدولار (USD):
-                    </label>
-                </div>
-
-                <!-- أزرار الباقات السريعة -->
-                <div id="withdrawPackagesContainer" class="amount-packages-grid">
-                    <!-- يتم توليدها تلقائياً حسب الطريقة المختارة -->
-                </div>
-
-                <!-- حقل إدخال مبلغ مخصص -->
-                <div class="custom-amount-wrapper">
-                    <span style="font-size: 0.88rem; color: #b0bec5; font-weight: 700;">أو اكتب مبلغاً مخصصاً بالدولار ($):</span>
-                    <div style="display: flex; align-items: center; gap: 8px; width: 140px;">
-                        <span style="color: #00e676; font-weight: 900; font-size: 1.2rem;">$</span>
-                        <input type="number" id="withdrawCustomAmount" class="monetization-input" min="5" step="1" placeholder="10" value="10" style="text-align: center; font-weight: 800; font-size: 1.1rem;">
-                    </div>
-                </div>
-
-                <!-- صندوق الحساب والمعاينة المباشرة -->
-                <div class="withdraw-calc-box">
-                    <div class="calc-row">
-                        <span class="calc-label">المبلغ المطلوب سحبه:</span>
-                        <span id="withdrawPreviewUSD" class="calc-value" style="color: #00e676; font-size: 1.25rem;">$10.00</span>
-                    </div>
-                    <div class="calc-row">
-                        <span class="calc-label">النقاط التي سيتم خصمها:</span>
-                        <span id="withdrawReqPoints" class="calc-value" style="color: #ffd54f;">500,000 نقطة</span>
-                    </div>
-                    <div class="calc-row">
-                        <span class="calc-label">رصيدك المتبقي بعد السحب:</span>
-                        <span id="withdrawRemainingScore" class="calc-value" style="color: #81c784;">0</span>
-                    </div>
-                    <div id="withdrawMinNotice" class="calc-min-notice">
-                        الحد الأدنى للسحب عبر هذه الطريقة: $10 (500,000 نقطة)
-                    </div>
-                </div>
-
-                <!-- 3. نماذج إدخال البيانات حسب الطريقة المختارة -->
-                <div style="text-align: right; margin-top: 14px; margin-bottom: 8px;">
-                    <label style="font-size: 0.95rem; font-weight: 800; color: #ffd54f;">
-                        3️⃣ بيانات الحساب المستلم لتحويل الأموال:
-                    </label>
-                </div>
-
-                <!-- نموذج بطاقة ماستر كارد -->
-                <div id="withdrawForm_mastercard" class="method-form-box">
-                    <div style="background: rgba(255, 152, 0, 0.1); border: 1px solid rgba(255, 152, 0, 0.3); border-radius: 10px; padding: 10px; margin-bottom: 10px; font-size: 0.85rem; color: #ffcc80;">
-                        💳 <strong>سحب بطاقة ماستر كارد:</strong> يتم إرسال المبلغ كإيداع بنكي مباشر (Card Payout) إلى بطاقتك الائتمانية أو مسبقة الدفع.
-                    </div>
-                    <div class="monetization-input-group">
-                        <label style="color: #b0bec5; font-size: 0.85rem; font-weight: 700;">الاسم الكامل لصاحب البطاقة (كما هو مدون عليها بالإنجليزية):</label>
-                        <input type="text" id="mcCardHolder" class="monetization-input" placeholder="AHMED MOHAMED" style="text-transform: uppercase;">
-                    </div>
-                    <div class="monetization-input-group" style="margin-top: 8px;">
-                        <label style="color: #b0bec5; font-size: 0.85rem; font-weight: 700;">رقم بطاقة ماستر كارد (16 رقماً):</label>
-                        <input type="text" id="mcCardNumber" class="monetization-input" placeholder="5412 7500 0000 0000" maxlength="19" style="font-family: monospace; letter-spacing: 2px; font-size: 1.15rem; direction: ltr; text-align: center;">
-                    </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;">
-                        <div class="monetization-input-group">
-                            <label style="color: #b0bec5; font-size: 0.85rem; font-weight: 700;">تاريخ الصلاحية (MM/YY):</label>
-                            <input type="text" id="mcCardExpiry" class="monetization-input" placeholder="08/28" maxlength="5" style="text-align: center; font-family: monospace;">
-                        </div>
-                        <div class="monetization-input-group">
-                            <label style="color: #b0bec5; font-size: 0.85rem; font-weight: 700;">اسم البنك المصدر للبطاقة:</label>
-                            <input type="text" id="mcIssuingBank" class="monetization-input" placeholder="مثال: البنك الأهلي / الراجحي / بنك دبي">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- نموذج باي بال -->
-                <div id="withdrawForm_paypal" class="method-form-box" style="display: none;">
-                    <div style="background: rgba(3, 169, 244, 0.1); border: 1px solid rgba(3, 169, 244, 0.3); border-radius: 10px; padding: 10px; margin-bottom: 10px; font-size: 0.85rem; color: #81d4fa;">
-                        🅿️ <strong>سحب باي بال:</strong> سيتم إرسال المبلغ بعملة USD مباشرة إلى بريدك الإلكتروني المسجل في PayPal دون أي اقتطاعات.
-                    </div>
-                    <div class="monetization-input-group">
-                        <label style="color: #b0bec5; font-size: 0.85rem; font-weight: 700;">البريد الإلكتروني لحساب PayPal:</label>
-                        <input type="email" id="paypalEmail" class="monetization-input" placeholder="user@paypal.com" style="direction: ltr;">
-                    </div>
-                    <div class="monetization-input-group" style="margin-top: 8px;">
-                        <label style="color: #b0bec5; font-size: 0.85rem; font-weight: 700;">تأكيد البريد الإلكتروني لحساب PayPal:</label>
-                        <input type="email" id="paypalEmailConfirm" class="monetization-input" placeholder="إعادة كتابة البريد للتأكيد" style="direction: ltr;">
-                    </div>
-                    <div class="monetization-input-group" style="margin-top: 8px;">
-                        <label style="color: #b0bec5; font-size: 0.85rem; font-weight: 700;">اسم صاحب الحساب بالكامل:</label>
-                        <input type="text" id="paypalHolderName" class="monetization-input" placeholder="اسمك المسجل في بايبال">
-                    </div>
-                </div>
-
-                <!-- نموذج التحويل البنكي المباشر (Bank Wire) -->
-                <div id="withdrawForm_bank" class="method-form-box" style="display: none;">
-                    <div style="background: rgba(76, 175, 80, 0.1); border: 1px solid rgba(76, 175, 80, 0.3); border-radius: 10px; padding: 10px; margin-bottom: 10px; font-size: 0.85rem; color: #a5d6a7;">
-                        🏦 <strong>التحويل البنكي الدولي والمحلي:</strong> متاح لجميع البنوك حول العالم (مصر، السعودية، الجزائر، المغرب، الإمارات، العراق، وباقي الدول).
-                    </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-                        <div class="monetization-input-group">
-                            <label style="color: #b0bec5; font-size: 0.85rem; font-weight: 700;">اسم البنك / المصرف:</label>
-                            <input type="text" id="bankName" class="monetization-input" placeholder="مثال: البنك التجاري الدولي CIB">
-                        </div>
-                        <div class="monetization-input-group">
-                            <label style="color: #b0bec5; font-size: 0.85rem; font-weight: 700;">اسم صاحب الحساب بالكامل:</label>
-                            <input type="text" id="bankAccountHolder" class="monetization-input" placeholder="الاسم الرباعي كما في البنك">
-                        </div>
-                    </div>
-                    <div class="monetization-input-group" style="margin-top: 8px;">
-                        <label style="color: #b0bec5; font-size: 0.85rem; font-weight: 700;">رقم الحساب المصرفي الدولي (IBAN):</label>
-                        <input type="text" id="bankIBAN" class="monetization-input" placeholder="EG123456789012345678901234567" style="font-family: monospace; direction: ltr; letter-spacing: 1px; font-size: 1rem;">
-                    </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;">
-                        <div class="monetization-input-group">
-                            <label style="color: #b0bec5; font-size: 0.85rem; font-weight: 700;">رمز السويفت (SWIFT / BIC Code):</label>
-                            <input type="text" id="bankSWIFT" class="monetization-input" placeholder="مثال: CIBEEGCX" style="text-transform: uppercase; font-family: monospace;">
-                        </div>
-                        <div class="monetization-input-group">
-                            <label style="color: #b0bec5; font-size: 0.85rem; font-weight: 700;">الدولة والمدينة:</label>
-                            <input type="text" id="bankCountryCity" class="monetization-input" placeholder="مثال: مصر - القاهرة">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- نموذج بنوك ومحافظ إلكترونية أخرى -->
-                <div id="withdrawForm_other" class="method-form-box" style="display: none;">
-                    <div style="background: rgba(156, 39, 176, 0.1); border: 1px solid rgba(156, 39, 176, 0.3); border-radius: 10px; padding: 10px; margin-bottom: 10px; font-size: 0.85rem; color: #e1bee7;">
-                        🌐 <strong>بنوك ومحافظ إلكترونية:</strong> يمكنك السحب عبر بايونير، وايز، سكريل، أو المحافظ المحلية (فودافون كاش / انستاباي / البريد).
-                    </div>
-                    <div class="monetization-input-group">
-                        <label style="color: #b0bec5; font-size: 0.85rem; font-weight: 700;">اختر منصة التحويل أو المحفظة:</label>
-                        <select id="otherPlatformSelect" class="monetization-input" style="font-family: inherit;">
-                            <option value="payoneer">بايونير (Payoneer) - بريد الحساب</option>
-                            <option value="wise">وايز (Wise) - بريد أو IBAN</option>
-                            <option value="vodafone_cash">فودافون كاش / انستاباي (مصر)</option>
-                            <option value="baridimob">بريدي موب (BaridiMob الجزائر)</option>
-                            <option value="cih_bank">بنك CIH / التجاري وفا بنك (المغرب)</option>
-                            <option value="stc_pay">STC Pay / يورباي (السعودية)</option>
-                            <option value="skrill">سكريل (Skrill)</option>
-                            <option value="perfect_money">بيرفكت موني (Perfect Money USD)</option>
-                        </select>
-                    </div>
-                    <div class="monetization-input-group" style="margin-top: 8px;">
-                        <label style="color: #b0bec5; font-size: 0.85rem; font-weight: 700;">رقم الحساب / البريد / رقم المحفظة أو الهاتف:</label>
-                        <input type="text" id="otherAccountId" class="monetization-input" placeholder="أدخل رقم المحفظة أو البريد الإلكتروني..." style="direction: ltr;">
-                    </div>
-                    <div class="monetization-input-group" style="margin-top: 8px;">
-                        <label style="color: #b0bec5; font-size: 0.85rem; font-weight: 700;">اسم صاحب الحساب أو المحفظة بالكامل:</label>
-                        <input type="text" id="otherHolderName" class="monetization-input" placeholder="الاسم الثلاثي أو الرباعي">
-                    </div>
-                </div>
-
-                <!-- تأكيد الأمان والشروط -->
-                <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 10px 14px; margin-top: 12px; font-size: 0.82rem; color: #b0bec5; text-align: right; line-height: 1.5;">
-                    🛡️ <strong>ضمان الأمان والخصوصية:</strong> جميع عمليات التحويل مشفرة ومؤمنة بالكامل بجدار حماية WAF. لن نطلب منك أبداً الرمز السري أو CVV الخاص ببطاقتك.
-                </div>
-
-                <!-- زر الإرسال -->
-                <div class="btn-group" style="width: 100%; margin-top: 14px;">
-                    <button type="button" id="btnSubmitWithdrawal" class="btn-action" style="width: 100%; justify-content: center; font-size: 1.1rem; padding: 12px 20px; background: linear-gradient(135deg, #00c853, #1b5e20); box-shadow: 0 4px 16px rgba(0, 200, 83, 0.35);">
-                        💸 تأكيد طلب السحب وتحويل النقاط
-                    </button>
-                </div>
-            </div>
-
-            <!-- 2. قسم سجل السحوبات -->
-            <div id="withdrawHistorySection" style="display: none; width: 100%;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                    <h3 style="color: #ffd700; font-size: 1.15rem; margin: 0; text-align: right;">📜 سجل طلبات السحب الخاصة بك:</h3>
-                    <button type="button" class="btn-secondary" style="font-size: 0.78rem; padding: 4px 10px;" onclick="window.withdrawalManager.renderHistory()">🔄 تحديث السجل</button>
-                </div>
-                <div id="withdrawHistoryList">
-                    <!-- يتم توليده برمجياً -->
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- نافذة تأكيد استبدال القسيمة (Redeem Confirm Modal) -->
-    <div id="redeemConfirmModal" class="modal-overlay">
-        <div class="modal-content" style="max-width: 500px;">
-            <div style="font-size: 3rem;">💎</div>
-            <h2 class="modal-title gold" style="font-size: 1.5rem;">تأكيد طلب الشحن المباشر</h2>
-            
-            <div style="background: rgba(0,0,0,0.3); padding: 14px; border-radius: 12px; width: 100%; text-align: right;">
-                <div id="confirmVoucherGame" style="display: inline-block; background: #e91e63; color: #fff; padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; margin-bottom: 6px;">لعبة</div>
-                <div id="confirmVoucherTitle" style="font-size: 1.2rem; font-weight: 900; color: #fff;">100 جوهرة فري فاير</div>
-                <div style="color: #ffd54f; font-weight: 800; margin-top: 4px;">النقاط المطلوبة: <span id="confirmVoucherCost">50,000 نقطة</span></div>
-            </div>
-
-            <div class="monetization-input-group">
-                <label style="font-weight: 700; color: #b0bec5; font-size: 0.95rem;">
-                    أدخل معرف حساب اللاعب (Player ID / UID):
-                </label>
-                <input type="text" id="redeemPlayerIdInput" class="monetization-input" placeholder="مثال: 1234567890" maxlength="25">
-                <small style="color: #90a4ae;">تأكد من كتابة الـ ID بدقة؛ سيقوم مدير اللعبة بشحن الجواهر إلى حسابك مباشرة.</small>
-            </div>
-
-            <div class="btn-group" style="width: 100%;">
-                <button id="btnConfirmRedeem" class="btn-action" style="flex: 1; justify-content: center; background: linear-gradient(135deg, #4caf50, #2e7d32);">
-                    ✅ تأكيد الطلب وخصم النقاط
-                </button>
-                <button id="btnCancelRedeem" class="btn-secondary">
-                    إلغاء
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- نافذة نجاح الاستبدال (Voucher Success Modal - Direct ID Top-up) -->
-    <div id="voucherSuccessModal" class="modal-overlay">
-        <div class="modal-content" style="max-width: 520px;">
-            <div style="font-size: 3.5rem; animation: bounce 1.2s infinite alternate;">🎉</div>
-            <h2 class="modal-title gold" style="font-size: 1.6rem;">تم استلام طلب الشحن بنجاح! 🚀</h2>
-            
-            <!-- رسالة النجاح الإلزامية الصريحة -->
-            <div style="background: linear-gradient(135deg, rgba(255,152,0,0.18), rgba(255,87,34,0.12)); border: 2px solid #ff9800; border-radius: 14px; padding: 16px; margin: 12px 0; text-align: center; width: 100%;">
-                <div style="font-size: 2.2rem; margin-bottom: 6px;">⏳✨</div>
-                <div id="successNoticeMessage" style="color: #ffe082; font-size: 1.05rem; font-weight: 900; line-height: 1.8;">
-                    تم استلام طلبك بنجاح. سيتم مراجعة الطلب وشحن الجواهر إلى حسابك يدوياً خلال 24 إلى 48 ساعة.
-                </div>
-            </div>
-
-            <!-- تفاصيل الطلب المسجل -->
-            <div style="background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 14px; width: 100%; text-align: right; font-size: 0.9rem;">
-                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-                    <span style="color: #b0bec5;">رقم الطلب:</span>
-                    <span id="successOrderId" style="color: #ffd700; font-weight: 800; font-family: monospace;">ORD-XXXXXX</span>
-                </div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-                    <span style="color: #b0bec5;">نوع اللعبة:</span>
-                    <span id="successGameTitle" style="color: #fff; font-weight: 700;">فري فاير</span>
-                </div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-                    <span style="color: #b0bec5;">اسم الباقة المطلوبة:</span>
-                    <span id="successVoucherTitle" style="color: #81c784; font-weight: 800;">100 جوهرة فري فاير 💎</span>
-                </div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-                    <span style="color: #b0bec5;">معرف اللاعب (Player ID):</span>
-                    <span id="successPlayerId" style="color: #00e5ff; font-weight: 800; font-family: monospace; direction: ltr;">12345678</span>
-                </div>
-                <div style="display: flex; justify-content: space-between;">
-                    <span style="color: #b0bec5;">حالة الطلب:</span>
-                    <span id="successOrderStatus" class="order-status-badge pending">⏳ قيد الانتظار (Pending)</span>
-                </div>
-            </div>
-
-            <div style="color: #90a4ae; font-size: 0.82rem; text-align: center; margin-top: 8px;">
-                💡 يمكنك متابعة حالة طلبك في أي وقت عبر تبويب <strong>"سجل قسائمي وطلباتي"</strong>.
-            </div>
-
-            <div class="btn-group" style="width: 100%; margin-top: 14px;">
-                <button id="btnCloseSuccessVoucher" class="btn-action" style="width: 100%; justify-content: center; background: linear-gradient(135deg, #ff9800, #f57c00);">
-                    حسناً، فهمت 👍
-                </button>
-            </div>
-        </div>
-    </div>
-    </template>
+    
+    
 
     <!-- نافذة من نحن About Us Modal -->
     <div id="aboutUsModal" class="modal-overlay">
@@ -1421,7 +841,7 @@
 
                 <h4 style="color: #ffd54f; margin-top: 12px;">1. قواعد اللعب النظيف ومكافحة الغش:</h4>
                 <p>
-                    يحظر تماماً استخدام برامج البوتات (Bots)، أو محررات الذاكرة، أو أي أدوات لتوليد نقاط غير حقيقية. اللعبة محمية بنظام جدار حماية (Anti-Cheat WAF) يرصد أي تلاعب ويقوم بإلغاء النقاط غير الشرعية فوراً.
+                    يحظر تماماً استخدام برامج البوتات (Bots)، أو محررات الذاكرة، أو أي أدوات لتوليد نقاط غير حقيقية. تُحفظ النقاط محلياً في المتصفح، ويمكن تعديلها من أدوات المطور؛ لذلك لا تُستخدم لإثبات ملكية جوائز أو أرصدة.
                 </p>
 
                 <h4 style="color: #ffd54f; margin-top: 12px;">2. طبيعة النقاط والسكينات الافتراضية:</h4>
@@ -1603,16 +1023,16 @@
         </div>
     </div>
 
-    <!-- نافذة شركاء الألعاب والمنصات الرسمية Gaming Partners Modal -->
+    <!-- نافذة روابط منصات الألعاب Gaming Partners Modal -->
     <div id="partnersModal" class="modal-overlay" style="display: none;">
         <div class="modal-content partners-modal-content">
             <div class="partners-modal-header">
                 <div class="partners-modal-title-group">
                     <div class="partners-header-icon">🤝🎮</div>
                     <div>
-                        <h2 class="modal-title gold" style="font-size: 1.6rem; margin-bottom: 4px;">شركاء الألعاب والمنصات الرسمية</h2>
+                        <h2 class="modal-title gold" style="font-size: 1.6rem; margin-bottom: 4px;">روابط منصات الألعاب</h2>
                         <p class="modal-subtitle">
-                            روابط وخدمات معتمدة حصرياً لمجتمع اللاعبين: منصات كبرى، شحن فوري، وعتاد احترافي
+                            روابط خارجية لمواقع ومنصات الألعاب. لا توجد شراكة أو رعاية أو اعتماد رسمي بين هذه الجهات والموقع.
                         </p>
                     </div>
                 </div>
@@ -1621,26 +1041,26 @@
 
             <!-- شريط فلترة التصنيفات -->
             <div class="partners-filter-bar">
-                <button class="partner-filter-btn active" data-filter="all">🌟 جميع الشركاء</button>
+                <button class="partner-filter-btn active" data-filter="all">🌟 جميع الروابط خارجية</button>
                 <button class="partner-filter-btn" data-filter="platforms">🎮 منصات ومتاجر الألعاب</button>
                 <button class="partner-filter-btn" data-filter="topup">💎 شحن وبطاقات الألعاب</button>
                 <button class="partner-filter-btn" data-filter="gear">🎧 عتاد ومجتمعات</button>
             </div>
 
-            <!-- شبكة بطاقات الشركاء الرسميين -->
+            <!-- شبكة بطاقات الروابط خارجية الرسميين -->
             <div class="partners-grid" id="partnersGrid">
                 <!-- 1. Steam -->
                 <div class="partner-card" data-category="platforms">
                     <div class="partner-card-header">
                         <div class="partner-icon-box steam-icon">🎮</div>
                         <div class="partner-info-box">
-                            <span class="partner-badge platform-badge">منصة PC #1 عالمياً</span>
+                            <span class="partner-badge platform-badge">متجر ألعاب للكمبيوتر</span>
                             <h3 class="partner-name">Steam (فالف ستيم)</h3>
                             <span class="partner-site">store.steampowered.com</span>
                         </div>
                     </div>
                     <p class="partner-description">
-                        أضخم متجر رقمي ومجتمع لألعاب الكمبيوتر عالمياً، تخفيضات موسمية هائلة، ودعم لآلاف الألعاب والبطولات التنافسية.
+                        متجر رقمي لألعاب الكمبيوتر يتيح شراء الألعاب وإدارة مكتبة اللعب والمجتمع.
                     </p>
                     <div class="partner-tags">
                         <span class="partner-tag">💻 PC Gaming</span>
@@ -1658,7 +1078,7 @@
                     <div class="partner-card-header">
                         <div class="partner-icon-box ps-icon">🕹️</div>
                         <div class="partner-info-box">
-                            <span class="partner-badge platform-badge">سوني بلايستيشن الرسمية</span>
+                            <span class="partner-badge platform-badge">منصة PlayStation</span>
                             <h3 class="partner-name">PlayStation Network</h3>
                             <span class="partner-site">playstation.com</span>
                         </div>
@@ -1682,7 +1102,7 @@
                     <div class="partner-card-header">
                         <div class="partner-icon-box xbox-icon">🟢</div>
                         <div class="partner-info-box">
-                            <span class="partner-badge platform-badge">إكس بوكس مايكروسوفت</span>
+                            <span class="partner-badge platform-badge">منصة Xbox</span>
                             <h3 class="partner-name">Xbox Game Pass</h3>
                             <span class="partner-site">xbox.com</span>
                         </div>
@@ -1706,7 +1126,7 @@
                     <div class="partner-card-header">
                         <div class="partner-icon-box epic-icon">⚡</div>
                         <div class="partner-info-box">
-                            <span class="partner-badge platform-badge">إيبك جيمز الرسمية</span>
+                            <span class="partner-badge platform-badge">متجر Epic Games</span>
                             <h3 class="partner-name">Epic Games Store</h3>
                             <span class="partner-site">store.epicgames.com</span>
                         </div>
@@ -1732,21 +1152,21 @@
                     <div class="partner-card-header">
                         <div class="partner-icon-box ff-icon">🔥</div>
                         <div class="partner-info-box">
-                            <span class="partner-badge topup-badge">الشريك المعتمد لفري فاير</span>
+                            <span class="partner-badge topup-badge">خدمة شحن خارجية</span>
                             <h3 class="partner-name">Garena Free Fire (Shop2Game)</h3>
                             <span class="partner-site">shop2game.com</span>
                         </div>
                     </div>
                     <p class="partner-description">
-                        البوابة الرسمية الوحيدة المعتمدة من شركة قارينا لشحن جواهر فري فاير بالمعرف (Player ID) مع بونص إضافي وعروض الفاير باس.
+                        موقع خارجي يقدم خدمات شحن مرتبطة بلعبة Free Fire. تحقق من بلدك ووسائل الدفع وشروط الموقع قبل أي عملية شراء.
                     </p>
                     <div class="partner-tags">
                         <span class="partner-tag">💎 شحن ID فوري</span>
-                        <span class="partner-tag">🛡️ رسمي 100%</span>
+                        <span class="partner-tag">🔗 رابط خارجي</span>
                         <span class="partner-tag">🎁 بونص إضافي</span>
                     </div>
                     <a href="https://shop2game.com" target="_blank" rel="noopener noreferrer" class="partner-visit-btn">
-                        <span>شحن فري فاير الرسمي</span>
+                        <span>زيارة موقع Shop2Game</span>
                         <span class="partner-arrow">↗️</span>
                     </a>
                 </div>
@@ -1756,13 +1176,13 @@
                     <div class="partner-card-header">
                         <div class="partner-icon-box pubg-icon">🎯</div>
                         <div class="partner-info-box">
-                            <span class="partner-badge topup-badge">الشريك الحصري لببجي موبايل</span>
+                            <span class="partner-badge topup-badge">خدمة شحن خارجية</span>
                             <h3 class="partner-name">Midasbuy (ببجي موبايل)</h3>
                             <span class="partner-site">midasbuy.com</span>
                         </div>
                     </div>
                     <p class="partner-description">
-                        المركز الرسمي العالمي المعتمد لشحن شدات ببجي موبايل (UC) وحزم الرويال باس فوراً وآمناً مع دعم وسائل الدفع المحلية والعالمية.
+                        موقع خارجي يقدم خدمات شحن مرتبطة بلعبة PUBG Mobile. تحقق من بلدك ووسائل الدفع وشروط الموقع قبل أي عملية شراء.
                     </p>
                     <div class="partner-tags">
                         <span class="partner-tag">🪙 شحن شدات UC</span>
@@ -1770,7 +1190,7 @@
                         <span class="partner-tag">⚡ تسليم فوري</span>
                     </div>
                     <a href="https://www.midasbuy.com" target="_blank" rel="noopener noreferrer" class="partner-visit-btn">
-                        <span>شحن ببجي Midasbuy الرسمي</span>
+                        <span>زيارة موقع Midasbuy</span>
                         <span class="partner-arrow">↗️</span>
                     </a>
                 </div>
@@ -1780,7 +1200,7 @@
                     <div class="partner-card-header">
                         <div class="partner-icon-box google-icon">📱</div>
                         <div class="partner-info-box">
-                            <span class="partner-badge topup-badge">متجر جوجل بلاي جيمز</span>
+                            <span class="partner-badge topup-badge">متجر Google Play</span>
                             <h3 class="partner-name">Google Play Games</h3>
                             <span class="partner-site">play.google.com/store/games</span>
                         </div>
@@ -1805,7 +1225,7 @@
                     <div class="partner-card-header">
                         <div class="partner-icon-box razer-icon">🐍</div>
                         <div class="partner-info-box">
-                            <span class="partner-badge gear-badge">عتاد وبطاقات ألعاب احترافية</span>
+                            <span class="partner-badge gear-badge">عتاد وإكسسوارات ألعاب</span>
                             <h3 class="partner-name">Razer Gaming & Razer Gold</h3>
                             <span class="partner-site">gold.razer.com</span>
                         </div>
@@ -1829,13 +1249,13 @@
                     <div class="partner-card-header">
                         <div class="partner-icon-box discord-icon">💬</div>
                         <div class="partner-info-box">
-                            <span class="partner-badge gear-badge">مجتمع وصوت اللاعبين</span>
+                            <span class="partner-badge gear-badge">مجتمع تواصل للاعبين</span>
                             <h3 class="partner-name">Discord (ديسكورد للألعاب)</h3>
                             <span class="partner-site">discord.com</span>
                         </div>
                     </div>
                     <p class="partner-description">
-                        منصة التواصل الصوتي والمرئي الأولى للاعبين عالمياً، إنشاء سيرفرات الألعاب، بث الشاشات بدقة فائقة، وتنظيم البطولات.
+                        خدمة تواصل صوتي ومرئي تتيح إنشاء مجتمعات وخوادم ومشاركة المحتوى مع الآخرين.
                     </p>
                     <div class="partner-tags">
                         <span class="partner-tag">🎙️ غرف صوتية فورية</span>
@@ -1853,7 +1273,7 @@
                     <div class="partner-card-header">
                         <div class="partner-icon-box ea-icon">⚽</div>
                         <div class="partner-info-box">
-                            <span class="partner-badge platform-badge">المطورة العالمية للألعاب</span>
+                            <span class="partner-badge platform-badge">ناشر ألعاب</span>
                             <h3 class="partner-name">EA SPORTS (إلكترونيك آرتس)</h3>
                             <span class="partner-site">ea.com</span>
                         </div>
@@ -1877,13 +1297,13 @@
                     <div class="partner-card-header">
                         <div class="partner-icon-box twitch-icon">🟣</div>
                         <div class="partner-info-box">
-                            <span class="partner-badge gear-badge">بثوث وبطولات Esports</span>
+                            <span class="partner-badge gear-badge">بث مباشر للألعاب</span>
                             <h3 class="partner-name">Twitch Gaming</h3>
                             <span class="partner-site">twitch.tv</span>
                         </div>
                     </div>
                     <p class="partner-description">
-                        المنصة العالمية الأولى لمتابعة البث المباشر لألعاب الفيديو، بطولات الرياضات الإلكترونية، وربح جوائز Twitch Drops المجانية.
+                        موقع لمتابعة البث المباشر لألعاب الفيديو ومحتوى الرياضات الإلكترونية، وقد تتوفر بعض المكافآت وفق شروط Twitch والألعاب المشاركة.
                     </p>
                     <div class="partner-tags">
                         <span class="partner-tag">🔴 بثوث مباشرة</span>
@@ -1901,7 +1321,7 @@
                     <div class="partner-card-header">
                         <div class="partner-icon-box konami-icon">🏆</div>
                         <div class="partner-info-box">
-                            <span class="partner-badge platform-badge">كونامي إي فوتبول الرسمية</span>
+                            <span class="partner-badge platform-badge">ناشر eFootball</span>
                             <h3 class="partner-name">Konami eFootball</h3>
                             <span class="partner-site">konami.com/efootball</span>
                         </div>
@@ -1925,7 +1345,7 @@
             <div class="partners-footer-note">
                 <div class="partners-note-icon">💡</div>
                 <div class="partners-note-text">
-                    <strong>ملاحظة للاعبين:</strong> جميع الشركاء والمنصات المذكورة أعلاه هي جهات رسمية ومعتمدة دولياً في مجال ألعاب الفيديو والرياضات الإلكترونية وشحن البطاقات. الروابط تنقلك مباشرة إلى المواقع الرسمية الموثوقة.
+                    <strong>ملاحظة للاعبين:</strong> جميع الروابط خارجية وتؤدي إلى مواقع الجهات المذكورة. عرض الرابط لا يعني وجود شراكة أو رعاية أو اعتماد من هذه الجهات للموقع. تحقق من عنوان الموقع وشروطه قبل إدخال أي بيانات أو إجراء عملية شراء.
                 </div>
             </div>
 
@@ -1989,315 +1409,15 @@
         </div>
     </div>
 
-    <!-- نافذة نظام دعوة الأصدقاء Referral & Invite Modal -->
-    <div id="referralModal" class="modal-overlay">
-        <div class="modal-content referral-modal-box" style="max-width: 580px;">
-            <div style="font-size: 3rem; animation: pulse 1.8s infinite;">👥</div>
-            <div class="referral-badge" style="background: rgba(142, 36, 170, 0.2); border: 1px solid #ab47bc; color: #e1bee7; padding: 4px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 800;">
-                🎁 برنامج المكافآت ودعوة الأصدقاء
-            </div>
-            
-            <h2 class="modal-title gold" style="font-size: 1.6rem; margin: 0;">ادعُ أصدقاءك واربح النقاط ⭐</h2>
-            
-            <p class="modal-text" style="font-size: 0.95rem; line-height: 1.6; margin: 0;">
-                شارك رابطك الخاص مع أصدقائك! عند دخول أي صديق جديد للعبة، <strong>ستحصل على 500 نقطة</strong> ويحصل صديقك أيضاً على <strong>500 نقطة هدية ترحيبية</strong> فوراً لفتح السكينات والأسلحة الجديدة داخل اللعبة!
-            </p>
-
-            <!-- بطاقة كود ورابط اللاعب الفريد -->
-            <div style="background: rgba(0, 0, 0, 0.4); border: 2px solid rgba(171, 71, 188, 0.5); border-radius: 16px; padding: 14px; width: 100%; text-align: right;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">
-                    <span style="color: #b0bec5; font-size: 0.85rem; font-weight: 700;">كود الدعوة الفريد الخاص بك:</span>
-                    <span id="refPlayerCodeDisplay" style="background: linear-gradient(135deg, #ffd700, #ff9800); color: #000; font-weight: 900; font-size: 1rem; padding: 3px 12px; border-radius: 8px; letter-spacing: 1px;">COCO-XXXXX</span>
-                </div>
-
-                <div style="display: flex; gap: 8px; margin-top: 6px;">
-                    <input type="text" id="refLinkInput" readonly style="flex: 1; direction: ltr; font-size: 0.85rem; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(15, 18, 25, 0.9); color: #4fc3f7; font-weight: 600;" value="جاري إنشاء الرابط...">
-                    <button id="btnCopyRefLink" class="btn-action" style="background: linear-gradient(135deg, #ab47bc, #7b1fa2); padding: 8px 16px; font-size: 0.9rem; font-weight: 800; white-space: nowrap;">
-                        📋 نسخ الرابط
-                    </button>
-                </div>
-
-                <!-- أزرار المشاركة السريعة -->
-                <div style="display: flex; gap: 8px; margin-top: 10px; justify-content: center; flex-wrap: wrap;">
-                    <button id="btnShareRefWhatsapp" class="btn-secondary" style="border-color: #25d366; color: #25d366; font-size: 0.82rem; padding: 6px 12px;">
-                        🟢 واتساب
-                    </button>
-                    <button id="btnShareRefTelegram" class="btn-secondary" style="border-color: #0088cc; color: #29b6f6; font-size: 0.82rem; padding: 6px 12px;">
-                        ✈️ تليجرام
-                    </button>
-                    <button id="btnShareRefNative" class="btn-secondary" style="border-color: #ffd700; color: #ffd700; font-size: 0.82rem; padding: 6px 12px;">
-                        📲 مشاركة سريعة
-                    </button>
-                </div>
-            </div>
-
-            <!-- إحصائيات الإحالة -->
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%;">
-                <div style="background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 12px; padding: 10px; text-align: center;">
-                    <div style="font-size: 1.4rem;">👥</div>
-                    <div style="color: #b0bec5; font-size: 0.8rem; font-weight: 700;">أصدقاء انضموا عبرك</div>
-                    <div id="refStatsFriendsCount" style="color: #ffd54f; font-size: 1.4rem; font-weight: 900; margin-top: 2px;">0</div>
-                </div>
-                <div style="background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(76, 175, 80, 0.4); border-radius: 12px; padding: 10px; text-align: center;">
-                    <div style="font-size: 1.4rem;">⭐</div>
-                    <div style="color: #b0bec5; font-size: 0.8rem; font-weight: 700;">نقاط أرباح الإحالات</div>
-                    <div id="refStatsTotalPoints" style="color: #81c784; font-size: 1.4rem; font-weight: 900; margin-top: 2px;">0</div>
-                </div>
-            </div>
-
-            <!-- قسم إدخال كود صديق يدوي -->
-            <div id="refClaimCodeBox" style="background: rgba(255, 255, 255, 0.04); border: 1px dashed rgba(255, 255, 255, 0.2); border-radius: 14px; padding: 12px; width: 100%; text-align: right;">
-                <label style="color: #cfd8dc; font-size: 0.82rem; font-weight: 700; display: block; margin-bottom: 6px;">هل دعاك صديق للعبة؟ أدخل كوده هنا لتحصل فوراً على 500 نقطة:</label>
-                <div style="display: flex; gap: 8px;">
-                    <input type="text" id="refFriendCodeInput" placeholder="مثال: COCO-XXXXX" style="flex: 1; text-align: center; text-transform: uppercase; font-size: 0.95rem; font-weight: 800; padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(0, 0, 0, 0.4); color: #fff;">
-                    <button id="btnClaimFriendCode" class="btn-action" style="background: linear-gradient(135deg, #00c853, #2e7d32); font-size: 0.85rem; padding: 7px 14px; white-space: nowrap;">
-                        تفعيل الهدية 🎁
-                    </button>
-                </div>
-                <div id="refClaimStatusMsg" style="display: none; margin-top: 6px; font-size: 0.82rem; font-weight: 700;"></div>
-            </div>
-
-            <div class="btn-group" style="width: 100%; margin-top: 4px;">
-                <button id="btnCloseReferralModal" class="btn-secondary" style="width: 100%; padding: 8px 16px;">
-                    إغلاق
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- نافذة منع حاجب الإعلانات Anti-AdBlock Modal -->
-    <div id="adblockModal" class="adblock-overlay">
-        <div class="adblock-modal-content">
-            <div class="adblock-icon-wrapper">
-                <span class="adblock-shield-icon">🛡️</span>
-                <span class="adblock-ban-icon">🚫</span>
-            </div>
-            
-            <h1 class="modal-title danger" style="font-size: 1.8rem;">تم اكتشاف مانع الإعلانات!</h1>
-            <div class="adblock-tag">AdBlock / Brave Shields Detected</div>
-
-            <p class="modal-text" style="font-size: 1rem; line-height: 1.7; color: #eceff1;">
-                أخي اللاعب العزيز، لقد لاحظنا أنك تستخدم برنامج حجب الإعلانات في متصفحك.
-                <br>
-                <strong style="color: #ffd54f;">لعبة مغامرة كوكو مجانية 100%</strong>، والإعلانات هي المصدر الوحيد الذي يدعم تطوير المراحل والسكينات الجديدة وتشغيل السيرفرات مجاناً للجميع!
-            </p>
-
-            <div class="adblock-steps-guide">
-                <div class="adblock-guide-title">💡 كيفية تعطيل مانع الإعلانات في ثوانٍ:</div>
-                <div class="adblock-step-item">
-                    <span class="adblock-step-num">1</span>
-                    <span>انقر على أيقونة مانع الإعلانات (AdBlock / uBlock / درع Brave) في شريط المتصفح العلوي.</span>
-                </div>
-                <div class="adblock-step-item">
-                    <span class="adblock-step-num">2</span>
-                    <span>اختر <strong>"إيقاف مؤقت على هذا الموقع"</strong> أو "تعطيل الحماية هنا".</span>
-                </div>
-                <div class="adblock-step-item">
-                    <span class="adblock-step-num">3</span>
-                    <span>اضغط على الزر الأخضر أدناه لإعادة الفحص ومتابعة اللعب فوراً.</span>
-                </div>
-            </div>
-
-            <button id="btnAdblockRecheck" class="btn-action adblock-btn">
-                🔄 لقد قمت بتعطيل مانع الإعلانات - إعادة الفحص واللعب الآن
-            </button>
-        </div>
-    </div>
-
-    <!-- نافذة تسجيل الدخول وإنشاء حساب موثق Auth Modal -->
-    <div id="authModal" class="modal-overlay">
-        <div class="modal-content" style="max-width: 520px; max-height: 90vh; overflow-y: auto;">
-            <div style="font-size: 3rem;">🛡️👤</div>
-            <h2 class="modal-title gold" style="font-size: 1.6rem;">بوابة الحسابات الموثقة</h2>
-            <p class="modal-text" style="font-size: 0.92rem; margin-top: -6px;">
-                قم بتسجيل الدخول أو إنشاء حساب ببريد حقيقي لحماية نقاطك والسكينات والأسلحة الخاصة بك من الضياع!
-            </p>
-
-            <!-- تبويبات التبديل -->
-            <div class="auth-tabs">
-                <button class="auth-tab-btn active" data-auth-tab="login">تسجيل الدخول 🔑</button>
-                <button class="auth-tab-btn" data-auth-tab="register">إنشاء حساب جديد 📝</button>
-            </div>
-
-            <!-- قسم 1: تسجيل الدخول -->
-            <div id="authLoginSection" style="width: 100%;">
-                <div class="monetization-input-group">
-                    <label style="color: #b0bec5; font-size: 0.88rem; font-weight: 700;">البريد الإلكتروني:</label>
-                    <input type="email" id="loginEmail" class="monetization-input" placeholder="name@example.com" autocomplete="email">
-                </div>
-                <div class="monetization-input-group" style="margin-top: 8px;">
-                    <label style="color: #b0bec5; font-size: 0.88rem; font-weight: 700;">كلمة المرور:</label>
-                    <input type="password" id="loginPassword" class="monetization-input" placeholder="••••••••" autocomplete="current-password">
-                </div>
-                <button id="btnSubmitLogin" class="btn-action" style="width: 100%; justify-content: center; margin-top: 14px; font-size: 1.05rem;">
-                    تسجيل الدخول الآمن 🚀
-                </button>
-            </div>
-
-            <!-- قسم 2: إنشاء حساب جديد وموثق -->
-            <div id="authRegisterSection" style="display: none; width: 100%;">
-                <!-- حقل الطعم المخفي لكشف وصيد الروبوتات (Honeypot Trap Field) -->
-                <input type="text" id="regHoneypotField" name="company_website_url_hp" style="display: none !important; position: absolute !important; left: -9999px !important;" tabindex="-1" autocomplete="off">
-
-                <div class="monetization-input-group">
-                    <label style="color: #b0bec5; font-size: 0.88rem; font-weight: 700;">اسم اللاعب / المستخدم:</label>
-                    <input type="text" id="regUsername" class="monetization-input" placeholder="مثال: البطل كوكو" maxlength="20" autocomplete="username">
-                </div>
-
-                <div class="monetization-input-group" style="margin-top: 8px;">
-                    <label style="color: #b0bec5; font-size: 0.88rem; font-weight: 700;">البريد الإلكتروني الحقيقي (يُمنع المؤقت):</label>
-                    <input type="email" id="regEmail" class="monetization-input" placeholder="name@gmail.com" autocomplete="email">
-                    <small style="color: #81c784; font-size: 0.78rem;">🛡️ محمي ضد البريد الوهمي والمؤقت لضمان أمان حسابك وتأكيد هويتك.</small>
-                </div>
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;">
-                    <div class="monetization-input-group">
-                        <label style="color: #b0bec5; font-size: 0.85rem; font-weight: 700;">كلمة المرور:</label>
-                        <input type="password" id="regPassword" class="monetization-input" placeholder="6 خانات فأكثر" autocomplete="new-password">
-                    </div>
-                    <div class="monetization-input-group">
-                        <label style="color: #b0bec5; font-size: 0.85rem; font-weight: 700;">تأكيد كلمة المرور:</label>
-                        <input type="password" id="regPasswordConfirm" class="monetization-input" placeholder="إعادة الكلمة" autocomplete="new-password">
-                    </div>
-                </div>
-
-                <!-- اختبار كابتشا الأمان المانع للروبوتات (Interactive Anti-Bot CAPTCHA) -->
-                <div class="captcha-box-container">
-                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-                        <span style="font-size: 0.85rem; font-weight: 800; color: #ffd54f;">🔒 اختبار الأمان ضد الروبوتات (CAPTCHA):</span>
-                        <button type="button" id="btnRefreshCaptcha" class="btn-secondary" style="padding: 2px 8px; font-size: 0.78rem;" title="توليد رمز جديد">🔄 تغيير</button>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                        <canvas id="securityCaptchaCanvas" width="160" height="42" class="captcha-canvas" title="كود الكابتشا المشوش بصرياً"></canvas>
-                        <input type="text" id="regCaptchaInput" class="monetization-input" placeholder="اكتب الرمز..." maxlength="6" style="text-align: center; letter-spacing: 3px; font-weight: 900; font-size: 1.1rem; text-transform: uppercase;">
-                    </div>
-                </div>
-
-                <button id="btnSubmitRegister" class="btn-action" style="width: 100%; justify-content: center; margin-top: 14px; font-size: 1.05rem; background: linear-gradient(135deg, #4caf50, #2e7d32);">
-                    إنشاء الحساب والتحقق من البريد ✉️
-                </button>
-            </div>
-
-            <div class="btn-group" style="width: 100%; margin-top: 8px;">
-                <button id="btnCloseAuthModal" class="btn-secondary" style="width: 100%;">
-                    إلغاء
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- نافذة تأكيد كود البريد الإلكتروني OTP Modal -->
-    <div id="verifyEmailModal" class="modal-overlay">
-        <div class="modal-content" style="max-width: 480px;">
-            <div style="font-size: 3.2rem;">📧🔐</div>
-            <h2 class="modal-title gold" style="font-size: 1.5rem;">تأكيد ملكية البريد الإلكتروني</h2>
-            <p class="modal-text" style="font-size: 0.95rem;">
-                للتأكد من أن بريدك حقيقي وأنك لست روبوتاً، يرجى كتابة رمز التحقق السري المكون من 6 أرقام المرسل إلى:<br>
-                <strong id="otpTargetEmail" style="color: #29b6f6; direction: ltr; display: inline-block;">user@example.com</strong>
-            </p>
-
-            <div id="otpSimulationNotice" class="otp-security-box">
-                <!-- يتم توليد الرمز وإظهاره هنا لتسهيل تجربة النظام الفورية -->
-            </div>
-
-            <div class="monetization-input-group" style="width: 100%; margin-top: 10px;">
-                <input type="text" id="otpCodeInput" class="monetization-input" placeholder="• • • • • •" maxlength="6" style="text-align: center; letter-spacing: 6px; font-size: 1.5rem; font-weight: 900; font-family: monospace;">
-            </div>
-
-            <div class="btn-group" style="width: 100%; margin-top: 10px;">
-                <button id="btnSubmitOtpVerify" class="btn-action" style="flex: 1; justify-content: center; background: linear-gradient(135deg, #4caf50, #2e7d32);">
-                    ✅ تأكيد وتفعيل الحساب
-                </button>
-                <button id="btnCloseOtpModal" class="btn-secondary">
-                    إلغاء
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- نافذة الملف الشخصي للمستخدم User Profile Modal -->
-    <div id="userProfileModal" class="modal-overlay">
-        <div class="modal-content" style="max-width: 480px;">
-            <div class="profile-avatar-circle">🐔</div>
-            <div style="display: flex; align-items: center; gap: 6px;">
-                <h2 id="profileUsername" class="modal-title gold" style="font-size: 1.5rem;">البطل كوكو</h2>
-                <span class="verified-badge-large" title="حساب موثق رسمي">✅ موثق</span>
-            </div>
-            
-            <div class="profile-card-details">
-                <div class="profile-detail-row">
-                    <span class="detail-label">البريد الإلكتروني الموثق:</span>
-                    <span id="profileEmail" class="detail-value" style="direction: ltr;">user@example.com</span>
-                </div>
-                <div class="profile-detail-row">
-                    <span class="detail-label">تاريخ الانضمام:</span>
-                    <span id="profileJoinDate" class="detail-value">2026/10/27</span>
-                </div>
-                <div class="profile-detail-row">
-                    <span class="detail-label">رصيد النقاط المحمي:</span>
-                    <span id="profileScore" class="detail-value" style="color: #ffd700; font-weight: 900;">0 نقطة</span>
-                </div>
-                <div class="profile-detail-row">
-                    <span class="detail-label">حالة الأمان والحماية:</span>
-                    <span class="detail-value" style="color: #81c784;">🟢 محمي بجدار حماية WAF</span>
-                </div>
-            </div>
-
-            <button id="btnProfileAdmin" class="btn-action" style="display: none !important; width: 100%; margin-top: 10px; margin-bottom: 6px; justify-content: center; background: linear-gradient(135deg, #ffd700, #ff9800); color: #000; font-weight: 900; border-radius: 10px;">
-                ⚙️ فتح لوحة تحكم المالك 👑
-            </button>
-
-            <div class="btn-group" style="width: 100%; margin-top: 8px;">
-                <button id="btnProfileLogout" class="btn-secondary" style="border-color: #f44336; color: #ff8a80;">
-                    تسجيل الخروج 🚪
-                </button>
-                <button id="btnCloseProfileModal" class="btn-action" style="flex: 1; justify-content: center;">
-                    إغلاق 👍
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- نافذة إدخال الرمز السري للوحة الإدارة (Admin Login Modal) المشفرة والمظلمة -->
-    <div id="adminPinModal" class="modal-overlay" style="display: none;">
-        <div class="modal-content admin-login-card" style="max-width: 440px; background: rgba(18, 20, 28, 0.98); border: 2px solid rgba(255, 215, 0, 0.45); border-radius: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85); backdrop-filter: blur(14px); padding: 30px 24px; text-align: center;">
-            <div style="font-size: 3.2rem; margin-bottom: 8px;">🔐</div>
-            <h2 class="modal-title gold" style="font-size: 1.5rem; margin-bottom: 6px;">بوابة الإدارة المشفرة</h2>
-            <p class="modal-text" style="font-size: 0.9rem; color: #b0bec5; line-height: 1.6; margin-bottom: 20px;">
-                الوصول مقتصر حصرياً على مدير الموقع. النظام مشفر بتقنية <strong>SHA-256</strong> ومحمي بجدار حماية ضد التخمين.
-            </p>
-            <div class="monetization-input-group" style="margin-bottom: 18px;">
-                <input type="password" id="adminPinInput" class="monetization-input" placeholder="أدخل الرمز السري للإدارة..." autocomplete="current-password" style="text-align: center; letter-spacing: 3px; font-size: 1.25rem; padding: 14px 16px; border-radius: 12px; border: 2px solid rgba(255, 215, 0, 0.4); background: rgba(10, 12, 18, 0.9); color: #fff;">
-            </div>
-            <div class="btn-group" style="width: 100%; gap: 10px;">
-                <button id="btnSubmitAdminPin" class="btn-action" style="flex: 1; justify-content: center; padding: 12px 18px; font-size: 1rem; background: linear-gradient(135deg, #ffd700, #ff9800); color: #000; font-weight: 900; border-radius: 10px;">
-                    تسجيل الدخول 🔓
-                </button>
-                <button id="btnCloseAdminPin" class="btn-secondary" style="padding: 12px 18px; border-radius: 10px;">
-                    إلغاء
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- حاوية لوحة تحكم المدير الرئيسية (تُنشأ محتوياتها برمجياً وديناميكياً في DOM فقط بعد التحقق الناجح من كلمة المرور) -->
-    <div id="adminPanelModal" class="modal-overlay" style="display: none;"></div>
-
     <!-- سكربتات اللعبة الموديلية -->
     <script src="js/audio.js"></script>
     <script src="js/entities.js"></script>
     <script src="js/levels.js"></script>
-    <script src="js/security.js"></script>
     <script src="js/admin.js"></script>
     <script src="js/ads.js"></script>
     <script src="js/features.js"></script>
     <script src="js/shop.js"></script>
     <script src="js/minigames.js"></script>
-    <!-- تم إخفاء سكربتات القسائم والسحب مؤقتاً
-    <script src="js/vouchers.js"></script>
-    <script src="js/withdraw.js"></script>
-    -->
-    <script src="js/referral.js"></script>
     <script src="js/winners.js"></script>
     <script src="js/dhikr.js"></script>
     <script src="js/game.js"></script>

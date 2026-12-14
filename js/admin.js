@@ -12,7 +12,7 @@
 
 // الهاش المشفر الثابت لكلمة مرور المدير الافتراضية المحددة من الإدارة بتقنية SHA-256
 // ملاحظة أمنية: لا يتم تخزين كلمة المرور بنص صريح (Plain Text) أبداً داخل الكود
-const DEFAULT_ADMIN_HASH = '9c89c9129bcf3d431aecd4ed456e4f3dcd9cc00fd612067b60fcd4d84a78a250';
+const DEFAULT_ADMIN_HASH = '';
 
 // البريد الإلكتروني الحصري المعتمد لمالك الموقع ومدير النظام (Nourdin Moutawakil)
 const OWNER_ADMIN_EMAIL = 'nourdinmoutawakil59@gmail.com';
@@ -995,44 +995,7 @@ class AdminManager {
      * التحقق من كلمة مرور المدير المشفرة
      * يقارن الهاش الناتج من الإدخال مع الهاش المشفر المحفوظ (بدون نصوص صريحة)
      */
-    async verifyPin(enteredPin) {
-        if (!enteredPin || typeof enteredPin !== 'string') return false;
-
-        // فحص قفل جدار الحماية ضد التخمين المتكرر (Brute Force Lockout)
-        if (window.securityWAF) {
-            const lockout = window.securityWAF.isPinLockedOut();
-            if (lockout && lockout.locked) {
-                alert(`🚨 لوحة الإدارة مقفلة أمنياً بسبب تجاوز عدد المحاولات الخاطئة!\nيرجى الانتظار ${lockout.remainingSec} ثانية للمحاولة مجدداً.`);
-                return false;
-            }
-        }
-
-        const trimmed = enteredPin.trim();
-        const hashed = await this.hashPassword(trimmed);
-        const targetHash = this.pinHash || DEFAULT_ADMIN_HASH;
-
-        const isMatch = (hashed === targetHash);
-
-        if (isMatch) {
-            this.isLoggedIn = true;
-            this.sessionToken = 'ADMIN_SESS_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2);
-            
-            // 4. حفظ الجلسة في sessionStorage فقط (ينتهي بمجرد إغلاق المتصفح أو النافذة)
-            sessionStorage.setItem('chicken_admin_session', this.sessionToken);
-
-            if (window.securityWAF) window.securityWAF.recordSuccessPin();
-
-            // 5. إنشاء محتوى لوحة الإدارة الحساس في DOM وفتحه
-            this.onAdminLoginSuccess();
-            return true;
-        }
-
-        if (window.securityWAF) {
-            window.securityWAF.recordFailedPinAttempt();
-            if (window.securityWAF.pinFailedAttempts >= 3) {
-                this.sendSecurityBreachAlert();
-            }
-        }
+    async verifyPin() {
         return false;
     }
 
@@ -1924,32 +1887,14 @@ class AdminManager {
      * فتح نافذة تسجيل الدخول المشفرة أو لوحة الإدارة مباشرة إذا كانت الجلسة نشطة
      * محمي تماماً: لا يمكن لأي حساب آخر غير حساب المالك أو مفتاح الاختصار السري فتحه
      */
-    openPinModal(isExplicitOwnerTrigger = false) {
-        if (this.isLoggedIn) {
-            const panel = document.getElementById('adminPanelModal');
-            if (panel && (!panel.innerHTML || !panel.innerHTML.trim())) {
-                this.renderAdminPanelDOM();
-            }
-            if (panel) panel.style.display = 'flex';
-            this.renderOrders();
-            this.renderWithdrawals();
-            return;
-        }
-
-        const isOwner = this.isCurrentOwner();
-        if (!isOwner && !isExplicitOwnerTrigger) {
-            alert('⛔ قسم مقفل: لوحة الإدارة مخصصة فقط لحساب المالك المعتمد.');
-            const pinModal = document.getElementById('adminPinModal');
-            if (pinModal) pinModal.style.display = 'none';
-            return;
-        }
-
-        this.ownerTriggerAuthorized = true;
+    // لوحة الإدارة الحالية تعمل بالكامل في المتصفح ولا يوجد خادم مصادقة؛ لذلك تم تعطيل فتحها.
+    openPinModal() {
         const pinModal = document.getElementById('adminPinModal');
-        const pinInput = document.getElementById('adminPinInput');
-        if (pinInput) pinInput.value = '';
-        if (pinModal) pinModal.style.display = 'flex';
-        setTimeout(() => pinInput?.focus(), 120);
+        const panel = document.getElementById('adminPanelModal');
+        if (pinModal) pinModal.style.display = 'none';
+        if (panel) panel.style.display = 'none';
+        console.warn('Admin panel disabled: no server-side authentication is configured.');
+        return false;
     }
 
     /**

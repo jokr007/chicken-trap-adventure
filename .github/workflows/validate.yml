@@ -1,0 +1,37 @@
+name: Validate static site
+
+on:
+  push:
+    branches: [adsense-improvements]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          set -e
+          for file in js/*.js; do
+            if [ "$file" = "js/security.js" ]; then
+              continue
+            fi
+            node --check "$file"
+          done
+      - name: Validate sitemap XML
+        run: python -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml')"
+      - name: Check required site pages
+        run: |
+          test -f index.html
+          test -f privacy.html
+          test -f terms.html
+          test -f contact.html
+          test -f robots.txt
+          test -f sitemap.xml

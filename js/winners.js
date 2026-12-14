@@ -1,10 +1,10 @@
 /**
  * =========================================================================
- * لوحة قائمة الفائزين والمكافآت (Winners & Rewards Board)
+ * لوحة تقدم اللاعب المحلي (Local Player Progress)
  * لعبة مغامرة كوكو والأفخاخ (Chicken Trap Adventure)
  * =========================================================================
- * 1. شريط متحرك (Live Ticker) يُظهر الفائزين وجوائزهم بشكل مستمر أثناء اللعب
- * 2. لوحة متصدرين كاملة تفاعلية مع عرض المراكز والجوائز المستحقة
+ * 1. شريط يعرض نتيجة اللاعب الحالي على هذا الجهاز
+ * 2. عرض محلي لنتيجة اللاعب دون ترتيب عالمي أو جوائز خارجية
  * 3. دمج اللاعب الحالي تلقائياً ومزامنة نقاطه مع تقدم اللعبة
  * 4. تحديث فوري وتلقائي عند تحقيق أرقام قياسية أو ربح نقاط الإعلانات والإحالات
  * 5. حفظ البيانات في الذاكرة المحلية (localStorage)
@@ -17,17 +17,7 @@ class WinnersBoardManager {
         this.highestRankKey = 'chicken_player_highest_rank';
         
         // البيانات الافتراضية الأولية للفائزين (مكافآت سكينات وأسلحة وبيض داخل اللعبة)
-        this.defaultWinners = [
-            { id: 'w1', name: 'صقر_الميدان 🦅', score: 52500, prize: '✨ سكين الدجاجة المجَرّية + 5,000 بيضة ذهبية', date: 'منذ 10 دقائق', avatar: '👑' },
-            { id: 'w2', name: 'كوكو_المفترس 🐔', score: 42400, prize: '🔥 سيف النار الأسطوري ⚔️', date: 'منذ 25 دقيقة', avatar: '🔥' },
-            { id: 'w3', name: 'أمير_الألعاب 🎮', score: 35900, prize: '👑 سكين الدجاجة الذهبية الملكية', date: 'منذ 40 دقيقة', avatar: '⚡' },
-            { id: 'w4', name: 'نور_الهدى 🌟', score: 26800, prize: '🏹 قوس الصياد الذهبي + 2,500 بيضة', date: 'منذ ساعة', avatar: '💎' },
-            { id: 'w5', name: 'فارس_الظلام ⚔️', score: 21500, prize: '🍀 سكين الدجاجة الزمردية', date: 'منذ ساعتين', avatar: '🛡️' },
-            { id: 'w6', name: 'مغامر_الصحراء 🏜️', score: 16200, prize: '❄️ سكين الدجاجة الجليدية + 1,500 بيضة', date: 'منذ 3 ساعات', avatar: '🎯' },
-            { id: 'w7', name: 'ياسين_البطل 🏆', score: 12500, prize: '🛡️ درع الفارس الفولاذي', date: 'منذ 4 ساعات', avatar: '🚀' },
-            { id: 'w8', name: 'أحمد_الأسطورة 🦁', score: 10200, prize: '🥷 سكين الدجاجة الكحلة النينجا', date: 'منذ 5 ساعات', avatar: '✨' },
-            { id: 'w9', name: 'سيف_النصر ⚔️', score: 6100, prize: '🔥 سكين الدجاجة الحمراء النارية', date: 'منذ 6 ساعات', avatar: '🎖️' }
-        ];
+        // لا نعرض أسماء أو جوائز لأشخاص غير موثقين؛ القائمة تبدأ فارغة.
 
         this.winners = this.loadWinners();
         this.playerName = this.loadPlayerName();
@@ -46,44 +36,14 @@ class WinnersBoardManager {
         this.updatePlayerScore(this.playerScore, false);
         this.renderTicker();
         
-        // محاكاة حيوية خفيفة كل دقيقة لتحديث التوقيت
-        setInterval(() => {
-            this.simulateLiveActivity();
-        }, 60000);
     }
 
-    /**
-     * استرجاع قائمة الفائزين من localStorage أو إنشاء الافتراضية
-     */
     loadWinners() {
-        try {
-            const raw = localStorage.getItem(this.storageKey);
-            if (raw) {
-                const parsed = JSON.parse(raw);
-                if (Array.isArray(parsed) && parsed.length > 0) {
-                    const hasLegacyRewards = parsed.some(item =>
-                        typeof item.prize === 'string' &&
-                        /(\$|فري فاير|ببجي|كاش|باي بال|جوجل بلاي|google play|قسيمة|شدة|جوهرة)/i.test(item.prize)
-                    );
-                    if (!hasLegacyRewards) {
-                        return parsed;
-                    }
-                }
-            }
-        } catch (e) {
-            console.warn('تعذر قراءة قائمة الفائزين من التخزين:', e);
-        }
-        const fresh = JSON.parse(JSON.stringify(this.defaultWinners));
-        try { localStorage.setItem(this.storageKey, JSON.stringify(fresh)); } catch (e) {}
-        return fresh;
+        return [];
     }
 
     saveWinners() {
-        try {
-            localStorage.setItem(this.storageKey, JSON.stringify(this.winners));
-        } catch (e) {
-            console.warn('تعذر حفظ قائمة الفائزين:', e);
-        }
+        // لا توجد قاعدة بيانات مركزية للفائزين في هذه النسخة.
     }
 
     /**
@@ -152,7 +112,7 @@ class WinnersBoardManager {
             name: this.playerName,
             score: this.playerScore,
             prize: this.calculatePrize(this.playerScore),
-            date: 'الآن (مباشر)',
+            date: 'نتيجتك على هذا الجهاز',
             avatar: '🐣'
         });
 
@@ -183,7 +143,7 @@ class WinnersBoardManager {
             localStorage.setItem(this.highestRankKey, `${myRank}`);
 
             const medal = myRank === 1 ? '🥇 المركز الأول' : (myRank === 2 ? '🥈 المركز الثاني' : (myRank === 3 ? '🥉 المركز الثالث' : `المركز #${myRank}`));
-            const congratsMsg = `🎉 رائع! تقدمت في قائمة الفائزين إلى ${medal} برصيد ${this.playerScore.toLocaleString()} نقطة! 🏆`;
+            const congratsMsg = `🎉 تم تحديث نتيجتك المحلية: ${this.playerScore.toLocaleString()} نقطة.`;
             
             if (window.game && typeof window.game.showToast === 'function') {
                 window.game.showToast(congratsMsg, 'success');
@@ -212,7 +172,7 @@ class WinnersBoardManager {
             let rankBadge = `#${w.rank}`;
             let itemClass = 'ticker-item';
             if (w.rank === 1) {
-                rankBadge = '🥇 #1';
+                rankBadge = 'محلي';
                 itemClass += ' rank-gold';
             } else if (w.rank === 2) {
                 rankBadge = '🥈 #2';
@@ -255,12 +215,10 @@ class WinnersBoardManager {
         const myEntry = ranked.find(r => r.isCurrentPlayer);
 
         if (myEntry) {
-            if (myRankBadge) {
-                myRankBadge.innerText = myEntry.rank <= 3 ? (myEntry.rank === 1 ? '🥇 #1' : (myEntry.rank === 2 ? '🥈 #2' : '🥉 #3')) : `#${myEntry.rank}`;
-            }
+            if (myRankBadge) myRankBadge.innerText = 'محلي';
             if (myScoreDisplay) myScoreDisplay.innerText = `${myEntry.score.toLocaleString()} نقطة`;
             if (myNameDisplay) myNameDisplay.innerText = myEntry.name;
-            if (myPrizeDisplay) myPrizeDisplay.innerText = `🎁 الجائزة المؤهلة: ${myEntry.prize}`;
+            if (myPrizeDisplay) myPrizeDisplay.innerText = `🎮 محتوى داخل اللعبة: ${myEntry.prize}`;
         }
 
         if (!listContainer) return;
@@ -271,7 +229,7 @@ class WinnersBoardManager {
             let medalIcon = `#${w.rank}`;
             if (w.rank === 1) {
                 rankClass = 'top-rank rank-1';
-                medalIcon = '🥇 1';
+                medalIcon = 'محلي';
             } else if (w.rank === 2) {
                 rankClass = 'top-rank rank-2';
                 medalIcon = '🥈 2';
@@ -309,17 +267,6 @@ class WinnersBoardManager {
     /**
      * نشاط دوري وهمي لإبقاء اللائحة متفاعلة
      */
-    simulateLiveActivity() {
-        const timeOptions = ['منذ دقيقة', 'منذ 3 دقائق', 'منذ 7 دقائق', 'منذ 15 دقيقة'];
-        // اختيار لاعب عشوائي من غير اللاعب الحالي وتحديث وقته
-        const eligible = this.winners.filter(w => w.id !== 'current_player');
-        if (eligible.length > 0) {
-            const randomWinner = eligible[Math.floor(Math.random() * eligible.length)];
-            randomWinner.date = timeOptions[Math.floor(Math.random() * timeOptions.length)];
-            this.saveWinners();
-            this.renderTicker();
-        }
-    }
 
     /**
      * فتح وإغلاق النافذة

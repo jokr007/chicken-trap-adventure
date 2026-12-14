@@ -1,22 +1,15 @@
 /**
- * نظام إدارة الإعلانات والربح (AdSense & Rewarded Video Ads Manager)
- * يدعم إعلانات Google AdSense الحقيقية، وإعلانات الفيديو بمكافأة، والإعلانات البينية وشبكة Monetag
- * تم التحديث والتحسين الشامل: منع تجميد اللعبة، تنظيف مستمعي الأحداث، ومنع حجب النوافذ
+ * إدارة وحدات Google AdSense للويب
+ * لا تتضمن هذه النسخة مزود إعلانات بمكافآت أو إعلانات بينية
+ * لا تُسجل الأرباح أو المشاهدات محلياً؛ المرجع الوحيد للأرقام هو لوحة شبكة الإعلانات.
  */
 
 class AdManager {
     constructor() {
-        // إعدادات الناشر الرسمية (Google AdSense & Google AdMob)
+        // إعدادات Google AdSense للويب
         this.config = {
             publisherId: "ca-pub-7109468486527527", // معرف الناشر الفعلي
-            admobAppId: "ca-app-pub-7109468486527527~4187178396", // معرف تطبيق AdMob
-            admobBannerId: "ca-app-pub-7109468486527527/5336734846", // إعلان البانر الرئيسي Main Banner
-            admobInterstitialId: "ca-app-pub-7109468486527527/7691435445", // الإعلان البيني GameOver Interstitial
-            topBannerSlot: "5336734846",
-            bottomBannerSlot: "5336734846",
-            interstitialSlot: "7691435445",
-            testMode: false,
-            adFrequencyLevels: 2 // عرض إعلان بيني كل مستويين
+            testMode: false
         };
 
         // إحصائيات الأرباح والمشاهدات
@@ -52,7 +45,7 @@ class AdManager {
         }
     }
 
-    // فحص إمكانية عرض إعلانات تلقائية (معطل بالكامل للامتثال لسياسات Google AdSense)
+    // الإعلانات التلقائية معطلة؛ يتم عرض وحدات AdSense الموضوعة يدوياً فقط بعد إعداد الحساب.
     canShowAutomaticAd() {
         return false;
     }
@@ -90,19 +83,10 @@ class AdManager {
         }
     }
 
-    // إضافة أرباح تقديرية للمشاهدة
-    recordImpression(isRewarded = false) {
-        this.stats.impressions++;
-        if (isRewarded) {
-            this.stats.rewardedWatched++;
-            // متوسط أرباح الإعلانات بمكافأة أعلى (مثلاً ~0.035$ للمشاهدة)
-            this.stats.estimatedEarningsUSD += 0.035;
-        } else {
-            // أرباح الإعلانات البينية والبانر
-            this.stats.estimatedEarningsUSD += 0.008;
-        }
-        this.saveStats();
-        this.updateEarningsUI();
+    // لا تتم إضافة أرباح تقديرية داخل المتصفح.
+    // لا نحسب أرباحاً أو مشاهدات تقديرية داخل المتصفح؛ الأرقام الرسمية تؤخذ من لوحة شبكة الإعلانات فقط.
+    recordImpression() {
+        console.info('Ad impressions and revenue are reported by the ad network, not by this game.');
     }
 
     updateEarningsUI() {
@@ -116,7 +100,7 @@ class AdManager {
         }
     }
 
-    // تهيئة كود شبكات الإعلانات الحقيقية (Google AdSense, Monetag)
+    // تهيئة مكتبة Google AdSense على صفحة اللعبة فقط.
     initGoogleAdSense() {
         const adminCfg = window.adminManager ? window.adminManager.config : null;
         const pubId = (adminCfg && adminCfg.adsensePubId && adminCfg.adsensePubId !== "ca-pub-XXXXXXXXXXXXXXXX") 
@@ -137,7 +121,7 @@ class AdManager {
                 document.head.appendChild(script);
 
                 script.onload = () => {
-                    console.log('✅ تم تفعيل Google AdSense بنجاح وجاهز لعرض الإعلانات المربحة!');
+                    console.log('تم تحميل مكتبة AdSense؛ ظهور الإعلانات يخضع لموافقة الحساب وتوفر الإعلانات.');
                     this.refreshBannerAds();
                 };
             } else {
@@ -164,20 +148,14 @@ class AdManager {
         }
     }
 
-    // 1. تفعيل مكافآت اللعبة بسلاسة تامة وبدون تجميد أو إجبار
+    // مكافآت الإعلانات معطلة حتى يتوفر مزود مكافآت معتمد ومتكامل.
+    // لا يوجد حالياً مزود إعلانات مكافآت معتمد ومتكامل. لا تمنح هذه الدالة أي نقاط أو مزايا.
     showRewardedAd(rewardType, onRewardSuccess, onCancel) {
-        this.recordImpression(true);
-        if (onRewardSuccess) {
-            onRewardSuccess();
+        if (window.game && typeof window.game.showToast === 'function') {
+            window.game.showToast('الإعلانات بمكافأة غير متاحة حالياً. يمكنك متابعة اللعب دون مشاهدة إعلان.', 'info');
         }
-        if (window.game && window.game.showToast) {
-            let msg = "🎉 تم استلام المكافأة بنجاح!";
-            if (rewardType === 'REVIVE') msg = "❤️ تمت استعادة المحاولات والقلوب بنجاح!";
-            if (rewardType === 'DOUBLE_SCORE') msg = "💰 تمت مضاعفة نقاط المرحلة بنجاح!";
-            if (rewardType === 'FREE_SHIELD') msg = "🛡️ تم تفعيل درع الحماية بنجاح!";
-            if (rewardType === 'BONUS_POINTS') msg = "💎 تمت إضافة +2,500 نقطة إلى رصيدك!";
-            window.game.showToast(msg, "success");
-        }
+        if (typeof onCancel === 'function') onCancel();
+        return false;
     }
 
     // 2. الانتقال المباشر والسلس بين المراحل بدون انقطاع
