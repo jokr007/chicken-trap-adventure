@@ -1,5 +1,5 @@
-// إعدادات كاش اللعبة الأصلية PWA للتشغيل السلس دون إنترنت (إصدار متوافق v27 - أيقونات الألعاب السريعة في الواجهة)
-const CACHE_NAME = 'chicken-game-v27';
+// إعدادات كاش اللعبة الأصلية PWA للتشغيل السلس دون إنترنت (إصدار متوافق v28 - أيقونات الألعاب السريعة في الواجهة)
+const CACHE_NAME = 'chicken-game-v28';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -10,8 +10,6 @@ const ASSETS_TO_CACHE = [
   './guide.html',
   './manifest.json',
   './ads.txt',
-  './app-ads.txt',
-  './admob_config.json',
   './icon.svg',
   './icon-192.png',
   './icon-512.png',
@@ -28,8 +26,6 @@ const ASSETS_TO_CACHE = [
   './js/features.js',
   './js/shop.js',
   './js/minigames.js',
-  './js/vouchers.js',
-  './js/withdraw.js',
   './js/winners.js',
   './js/dhikr.js',
   './js/game.js'
