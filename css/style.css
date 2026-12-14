@@ -4313,3 +4313,65 @@ body.has-touch .mobile-controls,
     background: linear-gradient(135deg, #c62828, #8e0000);
     border-color: #f87171;
 }
+
+/* =========================================
+   شريط أيقونات الألعاب السريعة في الواجهة
+   ========================================= */
+.quick-games-bar-wrap {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255, 215, 0, 0.25);
+    border-radius: 12px;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+}
+
+.quick-games-bar-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #ffd54f;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.quick-games-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding: 2px 0;
+    flex: 1;
+}
+
+.quick-game-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid color-mix(in srgb, var(--pill-color, #ffd54f) 55%, transparent);
+    color: #fff;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.quick-game-pill:hover {
+    transform: translateY(-1px);
+    background: var(--pill-color, #ff9800);
+    color: #fff;
+}
+
+.qgp-icon {
+    font-size: 0.92rem;
+    line-height: 1;
+}

@@ -311,10 +311,38 @@ class MiniGamesHub {
         };
 
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', setup);
+            document.addEventListener('DOMContentLoaded', () => {
+                setup();
+                this.renderQuickBar();
+            });
         } else {
             setup();
+            this.renderQuickBar();
         }
+    }
+
+    renderQuickBar() {
+        const bar = document.getElementById('quickGamesBar');
+        if (!bar) return;
+        bar.innerHTML = '';
+
+        this.gamesCatalog.forEach(g => {
+            const shortTitle = g.title.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim().split(' ').slice(0, 2).join(' ');
+            const pill = document.createElement('button');
+            pill.type = 'button';
+            pill.className = 'quick-game-pill';
+            pill.title = g.title;
+            pill.style.setProperty('--pill-color', g.color);
+            pill.innerHTML = `<span class="qgp-icon">${g.icon}</span><span class="qgp-name">${shortTitle}</span>`;
+            pill.onclick = () => this.launchDirect(g.id);
+            bar.appendChild(pill);
+        });
+    }
+
+    launchDirect(gameId) {
+        const modal = document.getElementById('miniGamesModal');
+        if (modal) modal.style.display = 'flex';
+        this.startMiniGame(gameId);
     }
 
     openHub() {
