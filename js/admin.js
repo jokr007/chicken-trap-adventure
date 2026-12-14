@@ -12,7 +12,7 @@
 
 // الهاش المشفر الثابت لكلمة مرور المدير الافتراضية المحددة من الإدارة بتقنية SHA-256
 // ملاحظة أمنية: لا يتم تخزين كلمة المرور بنص صريح (Plain Text) أبداً داخل الكود
-const DEFAULT_ADMIN_HASH = '9c89c9129bcf3d431aecd4ed456e4f3dcd9cc00fd612067b60fcd4d84a78a250';
+const DEFAULT_ADMIN_HASH = '';
 
 // البريد الإلكتروني الحصري المعتمد لمالك الموقع ومدير النظام (Nourdin Moutawakil)
 const OWNER_ADMIN_EMAIL = 'nourdinmoutawakil59@gmail.com';
