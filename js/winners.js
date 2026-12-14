@@ -215,9 +215,7 @@ class WinnersBoardManager {
         const myEntry = ranked.find(r => r.isCurrentPlayer);
 
         if (myEntry) {
-            if (myRankBadge) {
-                myRankBadge.innerText = myEntry.rank <= 3 ? (myEntry.rank === 1 ? '🥇 #1' : (myEntry.rank === 2 ? '🥈 #2' : '🥉 #3')) : `#${myEntry.rank}`;
-            }
+            if (myRankBadge) myRankBadge.innerText = 'محلي';
             if (myScoreDisplay) myScoreDisplay.innerText = `${myEntry.score.toLocaleString()} نقطة`;
             if (myNameDisplay) myNameDisplay.innerText = myEntry.name;
             if (myPrizeDisplay) myPrizeDisplay.innerText = `🎮 محتوى داخل اللعبة: ${myEntry.prize}`;
