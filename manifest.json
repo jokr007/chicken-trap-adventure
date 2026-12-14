@@ -84,7 +84,7 @@
       "name": "نتيجتك داخل اللعبة",
       "short_name": "نتيجتي",
       "description": "عرض تقدمك المحلي في اللعبة",
-      "url": "./index.html?action=winners",
+      "url": "./guide.html",
       "icons": [
         {
           "src": "icon-192.png",
