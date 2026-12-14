@@ -38,6 +38,14 @@ class WinnersBoardManager {
         
     }
 
+    loadWinners() {
+        return [];
+    }
+
+    saveWinners() {
+        // لا توجد قاعدة بيانات مركزية للفائزين في هذه النسخة.
+    }
+
     /**
      * اسم اللاعب الحالي
      */
