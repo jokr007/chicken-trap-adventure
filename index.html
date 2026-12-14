@@ -91,10 +91,7 @@
                     <span>متجر القسائم</span>
                 </button>
                 -->
-                <button class="nav-item-btn nav-btn-referral" id="navBtnReferral">
-                    <span class="nav-icon">👥</span>
-                    <span>مشاركة اللعبة</span>
-                </button>
+                
                 <!--
                 <button class="nav-item-btn nav-btn-withdraw" id="navBtnWithdraw">
                     <span class="nav-icon">💸</span>
@@ -439,9 +436,7 @@
                     🎁 متجر شحن الألعاب (FF, PUBG, eFootball, Clash, COD)
                 </button>
                 -->
-                <button id="btnStartReferral" class="btn-action" style="background: linear-gradient(135deg, #8e24aa, #5e35b1); font-size: 0.95rem; padding: 10px 16px;">
-                    👥 مشاركة اللعبة
-                </button>
+                
                 <button id="btnStartSubscribe" class="btn-action" style="background: linear-gradient(135deg, #e53935, #b71c1c); font-size: 0.95rem; padding: 10px 16px;">
                     📺 تابع قناتنا على يوتيوب
                 </button>
@@ -1552,82 +1547,6 @@
             <div class="btn-group" style="width: 100%; margin-top: 8px;">
                 <button id="btnCloseMandatorySub" class="btn-secondary" style="font-size: 0.85rem; padding: 6px 14px;">
                     إلغاء والعودة
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- نافذة نظام دعوة الأصدقاء Referral & Invite Modal -->
-    <div id="referralModal" class="modal-overlay">
-        <div class="modal-content referral-modal-box" style="max-width: 580px;">
-            <div style="font-size: 3rem; animation: pulse 1.8s infinite;">👥</div>
-            <div class="referral-badge" style="background: rgba(142, 36, 170, 0.2); border: 1px solid #ab47bc; color: #e1bee7; padding: 4px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 800;">
-                🎁 برنامج المكافآت ودعوة الأصدقاء
-            </div>
-            
-            <h2 class="modal-title gold" style="font-size: 1.6rem; margin: 0;">ادعُ أصدقاءك واربح النقاط ⭐</h2>
-            
-            <p class="modal-text" style="font-size: 0.95rem; line-height: 1.6; margin: 0;">
-                يمكنك مشاركة رابط اللعبة مع أصدقائك. لا توجد حالياً مكافآت إحالة أو نقاط تمنح بسبب الزيارات.
-            </p>
-
-            <!-- بطاقة كود ورابط اللاعب الفريد -->
-            <div style="background: rgba(0, 0, 0, 0.4); border: 2px solid rgba(171, 71, 188, 0.5); border-radius: 16px; padding: 14px; width: 100%; text-align: right;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">
-                    <span style="color: #b0bec5; font-size: 0.85rem; font-weight: 700;">كود الدعوة الفريد الخاص بك:</span>
-                    <span id="refPlayerCodeDisplay" style="background: linear-gradient(135deg, #ffd700, #ff9800); color: #000; font-weight: 900; font-size: 1rem; padding: 3px 12px; border-radius: 8px; letter-spacing: 1px;">COCO-XXXXX</span>
-                </div>
-
-                <div style="display: flex; gap: 8px; margin-top: 6px;">
-                    <input type="text" id="refLinkInput" readonly style="flex: 1; direction: ltr; font-size: 0.85rem; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(15, 18, 25, 0.9); color: #4fc3f7; font-weight: 600;" value="جاري إنشاء الرابط...">
-                    <button id="btnCopyRefLink" class="btn-action" style="background: linear-gradient(135deg, #ab47bc, #7b1fa2); padding: 8px 16px; font-size: 0.9rem; font-weight: 800; white-space: nowrap;">
-                        📋 نسخ الرابط
-                    </button>
-                </div>
-
-                <!-- أزرار المشاركة السريعة -->
-                <div style="display: flex; gap: 8px; margin-top: 10px; justify-content: center; flex-wrap: wrap;">
-                    <button id="btnShareRefWhatsapp" class="btn-secondary" style="border-color: #25d366; color: #25d366; font-size: 0.82rem; padding: 6px 12px;">
-                        🟢 واتساب
-                    </button>
-                    <button id="btnShareRefTelegram" class="btn-secondary" style="border-color: #0088cc; color: #29b6f6; font-size: 0.82rem; padding: 6px 12px;">
-                        ✈️ تليجرام
-                    </button>
-                    <button id="btnShareRefNative" class="btn-secondary" style="border-color: #ffd700; color: #ffd700; font-size: 0.82rem; padding: 6px 12px;">
-                        📲 مشاركة سريعة
-                    </button>
-                </div>
-            </div>
-
-            <!-- إحصائيات الإحالة -->
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%;">
-                <div style="background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 12px; padding: 10px; text-align: center;">
-                    <div style="font-size: 1.4rem;">👥</div>
-                    <div style="color: #b0bec5; font-size: 0.8rem; font-weight: 700;">أصدقاء انضموا عبرك</div>
-                    <div id="refStatsFriendsCount" style="color: #ffd54f; font-size: 1.4rem; font-weight: 900; margin-top: 2px;">0</div>
-                </div>
-                <div style="background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(76, 175, 80, 0.4); border-radius: 12px; padding: 10px; text-align: center;">
-                    <div style="font-size: 1.4rem;">⭐</div>
-                    <div style="color: #b0bec5; font-size: 0.8rem; font-weight: 700;">نقاط أرباح الإحالات</div>
-                    <div id="refStatsTotalPoints" style="color: #81c784; font-size: 1.4rem; font-weight: 900; margin-top: 2px;">0</div>
-                </div>
-            </div>
-
-            <!-- قسم إدخال كود صديق يدوي -->
-            <div id="refClaimCodeBox" style="background: rgba(255, 255, 255, 0.04); border: 1px dashed rgba(255, 255, 255, 0.2); border-radius: 14px; padding: 12px; width: 100%; text-align: right;">
-                <label style="color: #cfd8dc; font-size: 0.82rem; font-weight: 700; display: block; margin-bottom: 6px;">هل دعاك صديق للعبة؟ أدخل كوده هنا لتحصل فوراً على 500 نقطة:</label>
-                <div style="display: flex; gap: 8px;">
-                    <input type="text" id="refFriendCodeInput" placeholder="مثال: COCO-XXXXX" style="flex: 1; text-align: center; text-transform: uppercase; font-size: 0.95rem; font-weight: 800; padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(0, 0, 0, 0.4); color: #fff;">
-                    <button id="btnClaimFriendCode" class="btn-action" style="background: linear-gradient(135deg, #00c853, #2e7d32); font-size: 0.85rem; padding: 7px 14px; white-space: nowrap;">
-                        تفعيل الهدية 🎁
-                    </button>
-                </div>
-                <div id="refClaimStatusMsg" style="display: none; margin-top: 6px; font-size: 0.82rem; font-weight: 700;"></div>
-            </div>
-
-            <div class="btn-group" style="width: 100%; margin-top: 4px;">
-                <button id="btnCloseReferralModal" class="btn-secondary" style="width: 100%; padding: 8px 16px;">
-                    إغلاق
                 </button>
             </div>
         </div>
