@@ -45,7 +45,7 @@ class AdManager {
         }
     }
 
-    // فحص إمكانية عرض إعلانات تلقائية (معطل بالكامل للامتثال لسياسات Google AdSense)
+    // الإعلانات التلقائية معطلة؛ يتم عرض وحدات AdSense الموضوعة يدوياً فقط بعد إعداد الحساب.
     canShowAutomaticAd() {
         return false;
     }
@@ -83,7 +83,7 @@ class AdManager {
         }
     }
 
-    // إضافة أرباح تقديرية للمشاهدة
+    // لا تتم إضافة أرباح تقديرية داخل المتصفح.
     // لا نحسب أرباحاً أو مشاهدات تقديرية داخل المتصفح؛ الأرقام الرسمية تؤخذ من لوحة شبكة الإعلانات فقط.
     recordImpression() {
         console.info('Ad impressions and revenue are reported by the ad network, not by this game.');
@@ -100,7 +100,7 @@ class AdManager {
         }
     }
 
-    // تهيئة كود شبكات الإعلانات الحقيقية (Google AdSense, Monetag)
+    // تهيئة مكتبة Google AdSense على صفحة اللعبة فقط.
     initGoogleAdSense() {
         const adminCfg = window.adminManager ? window.adminManager.config : null;
         const pubId = (adminCfg && adminCfg.adsensePubId && adminCfg.adsensePubId !== "ca-pub-XXXXXXXXXXXXXXXX") 
@@ -121,7 +121,7 @@ class AdManager {
                 document.head.appendChild(script);
 
                 script.onload = () => {
-                    console.log('✅ تم تفعيل Google AdSense بنجاح وجاهز لعرض الإعلانات المربحة!');
+                    console.log('تم تحميل مكتبة AdSense؛ ظهور الإعلانات يخضع لموافقة الحساب وتوفر الإعلانات.');
                     this.refreshBannerAds();
                 };
             } else {
@@ -148,7 +148,7 @@ class AdManager {
         }
     }
 
-    // 1. تفعيل مكافآت اللعبة بسلاسة تامة وبدون تجميد أو إجبار
+    // مكافآت الإعلانات معطلة حتى يتوفر مزود مكافآت معتمد ومتكامل.
     // لا يوجد حالياً مزود إعلانات مكافآت معتمد ومتكامل. لا تمنح هذه الدالة أي نقاط أو مزايا.
     showRewardedAd(rewardType, onRewardSuccess, onCancel) {
         if (window.game && typeof window.game.showToast === 'function') {
