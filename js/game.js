@@ -1628,7 +1628,15 @@ window.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 5. أحداث متجر السكينات والأسلحة للدجاجة (Chicken Shop)
+    // 5. أحداث متجر السكينات والأسلحة وبوابة الألعاب الإضافية
+    const openMiniGamesHub = () => {
+        if (window.miniGamesHub && typeof window.miniGamesHub.openHub === 'function') {
+            window.miniGamesHub.openHub();
+        }
+    };
+    document.getElementById('btnOpenMiniGames')?.addEventListener('click', openMiniGamesHub);
+    document.getElementById('btnStartMiniGames')?.addEventListener('click', openMiniGamesHub);
+
     const openChickenShop = () => {
         if (window.chickenShop && typeof window.chickenShop.openShop === 'function') {
             window.chickenShop.openShop();

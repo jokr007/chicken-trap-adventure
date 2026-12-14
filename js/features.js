@@ -39,6 +39,7 @@ class FeaturesManager {
         const navBtnSocial = document.getElementById('navBtnSocial');
         const navBtnPartners = document.getElementById('navBtnPartners');
         const navBtnContact = document.getElementById('navBtnContact');
+        const navBtnGames = document.getElementById('navBtnGames');
         const navBtnShop = document.getElementById('navBtnShop');
         const navBtnVouchers = document.getElementById('navBtnVouchers');
         const navBtnReferral = document.getElementById('navBtnReferral');
@@ -81,6 +82,14 @@ class FeaturesManager {
         navBtnContact?.addEventListener('click', () => {
             this.closeMobileMenu();
             this.showContactModal();
+        });
+
+        // فتح بوابة الألعاب الإضافية (5 ألعاب جديدة)
+        navBtnGames?.addEventListener('click', () => {
+            this.closeMobileMenu();
+            if (window.miniGamesHub && typeof window.miniGamesHub.openHub === 'function') {
+                window.miniGamesHub.openHub();
+            }
         });
 
         // فتح متجر السكينات والأسلحة

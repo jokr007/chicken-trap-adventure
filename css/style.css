@@ -4220,3 +4220,49 @@ body.has-touch .mobile-controls,
     cursor: default;
     opacity: 0.9;
 }
+
+/* =========================================
+   بوابة الألعاب الإضافية (Koko Arcade Hub)
+   ========================================= */
+.memory-board-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 380px;
+    margin: 8px auto;
+}
+
+.memory-card-btn {
+    height: 76px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    background: linear-gradient(145deg, #262b3d, #1a1d29);
+    color: #ffd54f;
+    font-size: 1.9rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.memory-card-btn:hover {
+    transform: translateY(-2px);
+    border-color: #ffd54f;
+}
+
+.memory-card-btn.revealed {
+    background: linear-gradient(145deg, #1e3a5f, #0f2744);
+    border-color: #38bdf8;
+}
+
+.memory-card-btn.matched {
+    background: linear-gradient(145deg, #1b5e20, #144017);
+    border-color: #4ade80;
+}
+
+.minigame-touch-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}

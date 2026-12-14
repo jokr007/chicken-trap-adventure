@@ -71,6 +71,10 @@
                     <span class="nav-icon">🏆</span>
                     <span>لوحة الفائزين</span>
                 </button>
+                <button class="nav-item-btn" id="navBtnGames">
+                    <span class="nav-icon">🕹️</span>
+                    <span>ألعاب أخرى (5)</span>
+                </button>
                 <button class="nav-item-btn" id="navBtnShop">
                     <span class="nav-icon">🎨</span>
                     <span>متجر السكينات</span>
@@ -162,6 +166,9 @@
                     <div class="hud-actions">
                         <button id="btnOpenWinnersBoard" class="hud-winners-badge" title="لوحة الفائزين والمكافآت المباشرة">
                             🏆 الفائزون
+                        </button>
+                        <button id="btnOpenMiniGames" class="hud-winners-badge" title="5 ألعاب أركيد إضافية لجمع النقاط">
+                            🕹️ ألعاب أخرى
                         </button>
                         <button id="btnOpenShop" class="hud-voucher-badge" title="متجر سكينات الدجاجة والأسلحة">
                             🎨 السكينات والأسلحة
@@ -407,6 +414,9 @@
                 </button>
                 <button id="btnStartWinners" class="btn-action" style="background: linear-gradient(135deg, #d97706, #b45309); font-size: 0.95rem; padding: 10px 16px;">
                     🏆 قائمة الفائزين والمكافآت
+                </button>
+                <button id="btnStartMiniGames" class="btn-action" style="background: linear-gradient(135deg, #0288d1, #01579b); font-size: 1rem; padding: 10px 18px;">
+                    🕹️ ألعاب أخرى إضافية (5 ألعاب جديدة!)
                 </button>
                 <button id="btnStartShop" class="btn-action" style="background: linear-gradient(135deg, #7b1fa2, #4a148c); font-size: 1rem; padding: 10px 18px;">
                     🎨 متجر السكينات والأسلحة (كوكو شوب)
@@ -748,6 +758,48 @@
                 <button id="btnCloseMonetization" class="btn-secondary">
                     إغلاق
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة بوابة الألعاب الإضافية (Koko Arcade Hub - 5 ألعاب جديدة) -->
+    <div id="miniGamesModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 680px; max-height: 92vh; overflow-y: auto;">
+            <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                <h2 class="modal-title gold" style="font-size: 1.55rem;">🕹️ بوابة ألعاب كوكو (5 ألعاب إضافية)</h2>
+                <button id="btnCloseMiniGames" class="btn-secondary" style="padding: 6px 14px; font-size: 0.9rem;">✕ إغلاق</button>
+            </div>
+
+            <p class="modal-text" style="font-size: 0.9rem; margin: -6px 0 4px;">
+                العب أياً من هذه الألعاب الخمس، وكل النقاط التي تربحها تُضاف فوراً لرصيدك لشراء السكينات والأسلحة!
+            </p>
+
+            <!-- قائمة الألعاب الـ 5 -->
+            <div id="miniGamesCatalog" class="voucher-grid"></div>
+
+            <!-- مسرح اللعبة النشطة -->
+            <div id="miniGameStage" style="display: none; flex-direction: column; align-items: center; gap: 10px; width: 100%;">
+                <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; background: rgba(0,0,0,0.35); padding: 8px 14px; border-radius: 12px;">
+                    <button id="btnBackToArcadeList" class="btn-secondary" style="padding: 6px 12px; font-size: 0.85rem;">⬅️ قائمة الألعاب</button>
+                    <strong id="activeMiniGameTitle" style="color: #ffd54f; font-size: 1rem;">اللعبة</strong>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span id="miniGameLives">❤️❤️❤️</span>
+                        <span style="color: #69f0ae; font-weight: 900;">+<span id="miniGameSessionScore">0</span> ⭐</span>
+                        <button id="btnRestartMiniGame" class="hud-btn" title="إعادة اللعبة" style="padding: 4px 10px;">🔄</button>
+                    </div>
+                </div>
+
+                <canvas id="miniGameCanvas" width="520" height="350" style="width: 100%; max-width: 520px; border-radius: 14px; border: 2px solid rgba(255, 215, 0, 0.35); background: #0f172a; touch-action: none;"></canvas>
+
+                <div id="memoryBoardContainer" class="memory-board-grid" style="display: none;"></div>
+
+                <!-- أزرار تحكم للهواتف -->
+                <div class="minigame-touch-controls">
+                    <button type="button" id="mgBtnLeft" class="btn-secondary" style="padding: 10px 18px;">⬅️</button>
+                    <button type="button" id="mgBtnUp" class="btn-secondary" style="padding: 10px 18px;">⬆️</button>
+                    <button type="button" id="mgBtnDown" class="btn-secondary" style="padding: 10px 18px;">⬇️</button>
+                    <button type="button" id="mgBtnRight" class="btn-secondary" style="padding: 10px 18px;">➡️</button>
+                </div>
             </div>
         </div>
     </div>
@@ -2222,6 +2274,7 @@
     <script src="js/ads.js"></script>
     <script src="js/features.js"></script>
     <script src="js/shop.js"></script>
+    <script src="js/minigames.js"></script>
     <!-- تم إخفاء سكربتات القسائم والسحب مؤقتاً
     <script src="js/vouchers.js"></script>
     <script src="js/withdraw.js"></script>
