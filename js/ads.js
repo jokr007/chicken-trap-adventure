@@ -91,18 +91,9 @@ class AdManager {
     }
 
     // إضافة أرباح تقديرية للمشاهدة
-    recordImpression(isRewarded = false) {
-        this.stats.impressions++;
-        if (isRewarded) {
-            this.stats.rewardedWatched++;
-            // متوسط أرباح الإعلانات بمكافأة أعلى (مثلاً ~0.035$ للمشاهدة)
-            this.stats.estimatedEarningsUSD += 0.035;
-        } else {
-            // أرباح الإعلانات البينية والبانر
-            this.stats.estimatedEarningsUSD += 0.008;
-        }
-        this.saveStats();
-        this.updateEarningsUI();
+    // لا نحسب أرباحاً أو مشاهدات تقديرية داخل المتصفح؛ الأرقام الرسمية تؤخذ من لوحة شبكة الإعلانات فقط.
+    recordImpression() {
+        console.info('Ad impressions and revenue are reported by the ad network, not by this game.');
     }
 
     updateEarningsUI() {
@@ -165,19 +156,13 @@ class AdManager {
     }
 
     // 1. تفعيل مكافآت اللعبة بسلاسة تامة وبدون تجميد أو إجبار
+    // لا يوجد حالياً مزود إعلانات مكافآت معتمد ومتكامل. لا تمنح هذه الدالة أي نقاط أو مزايا.
     showRewardedAd(rewardType, onRewardSuccess, onCancel) {
-        this.recordImpression(true);
-        if (onRewardSuccess) {
-            onRewardSuccess();
+        if (window.game && typeof window.game.showToast === 'function') {
+            window.game.showToast('الإعلانات بمكافأة غير متاحة حالياً. يمكنك متابعة اللعب دون مشاهدة إعلان.', 'info');
         }
-        if (window.game && window.game.showToast) {
-            let msg = "🎉 تم استلام المكافأة بنجاح!";
-            if (rewardType === 'REVIVE') msg = "❤️ تمت استعادة المحاولات والقلوب بنجاح!";
-            if (rewardType === 'DOUBLE_SCORE') msg = "💰 تمت مضاعفة نقاط المرحلة بنجاح!";
-            if (rewardType === 'FREE_SHIELD') msg = "🛡️ تم تفعيل درع الحماية بنجاح!";
-            if (rewardType === 'BONUS_POINTS') msg = "💎 تمت إضافة +2,500 نقطة إلى رصيدك!";
-            window.game.showToast(msg, "success");
-        }
+        if (typeof onCancel === 'function') onCancel();
+        return false;
     }
 
     // 2. الانتقال المباشر والسلس بين المراحل بدون انقطاع
