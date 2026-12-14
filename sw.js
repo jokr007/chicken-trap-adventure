@@ -26,7 +26,6 @@ const ASSETS_TO_CACHE = [
   './js/audio.js',
   './js/entities.js',
   './js/levels.js',
-  './js/security.js',
   './js/admin.js',
   './js/ads.js',
   './js/features.js',
@@ -34,7 +33,6 @@ const ASSETS_TO_CACHE = [
   './js/minigames.js',
   './js/vouchers.js',
   './js/withdraw.js',
-  './js/referral.js',
   './js/winners.js',
   './js/dhikr.js',
   './js/game.js'
