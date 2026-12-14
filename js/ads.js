@@ -6,7 +6,7 @@
 
 class AdManager {
     constructor() {
-        // إعدادات الناشر الرسمية (Google AdSense & Google AdMob)
+        // إعدادات Google AdSense للويب
         this.config = {
             publisherId: "ca-pub-7109468486527527", // معرف الناشر الفعلي
             testMode: false
