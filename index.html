@@ -18,6 +18,12 @@
     <link rel="apple-touch-icon" href="icon-192.png">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7109468486527527"
          crossorigin="anonymous"></script>
+
+    <style>
+      #navBtnAuth, #btnStartAuth, #btnStartReferral, #navBtnReferral,
+      #btnStoreOpenReferral, #btnFreeShieldWithAd, #btnReviveWithAd,
+      #btnDoubleScoreWithAd, #btnStoreWatchAd { display: none !important; }
+    </style>
 </head>
 <body>
 
@@ -87,7 +93,7 @@
                 -->
                 <button class="nav-item-btn nav-btn-referral" id="navBtnReferral">
                     <span class="nav-icon">👥</span>
-                    <span>ادعُ أصدقاءك (+500⭐)</span>
+                    <span>مشاركة اللعبة</span>
                 </button>
                 <!--
                 <button class="nav-item-btn nav-btn-withdraw" id="navBtnWithdraw">
@@ -382,12 +388,7 @@
             <div class="copyright-text">
                 جميع الحقوق محفوظة © 2026 <strong>لعبة مغامرة كوكو والأفخاخ</strong> (Chicken Trap Adventure). المطوّر والناشر: Nourdin Moutawakil.
             </div>
-            <div class="footer-compliance-badges">
-                <span class="compliance-badge">🔒 اتصال مشفر SSL</span>
-                <span class="compliance-badge">🛡️ جدار حماية WAF</span>
-                <span class="compliance-badge">✅ متوافق مع سياسات Google AdSense</span>
             </div>
-        </div>
     </footer>
 
     <!-- نافذة البداية Start Modal -->
@@ -438,12 +439,12 @@
                 </button>
                 -->
                 <button id="btnStartReferral" class="btn-action" style="background: linear-gradient(135deg, #8e24aa, #5e35b1); font-size: 0.95rem; padding: 10px 16px;">
-                    👥 ادعُ أصدقاءك واربح 500 نقطة ⭐
+                    👥 مشاركة اللعبة
                 </button>
                 <button id="btnStartSubscribe" class="btn-action" style="background: linear-gradient(135deg, #e53935, #b71c1c); font-size: 0.95rem; padding: 10px 16px;">
                     📺 تابع قناتنا على يوتيوب
                 </button>
-                <button id="btnFreeShieldWithAd" class="btn-secondary" style="border-color:#ffd700; color:#ffd700; font-size: 0.95rem;">
+                <button id="btnFreeShieldWithAd" class="btn-secondary" style="display:none;">
                     🛡️ الحصول على درع حماية مجاني
                 </button>
             </div>
@@ -899,8 +900,8 @@
                 <div style="display: flex; align-items: center; gap: 10px;">
                     <span style="font-size: 1.8rem;">👥</span>
                     <div style="text-align: right;">
-                        <div style="font-weight: 800; color: #e1bee7; font-size: 0.95rem;">ادعُ أصدقاءك واشحن مجاناً!</div>
-                        <div style="font-size: 0.8rem; color: #b0bec5;">اربح <strong>+500 نقطة</strong> عن كل صديق ينضم للعبة عبر رابطك.</div>
+                        <div style="font-weight: 800; color: #e1bee7; font-size: 0.95rem;">مشاركة اللعبة مع الأصدقاء</div>
+                        <div style="font-size: 0.8rem; color: #b0bec5;">نظام مكافآت الإحالة غير متاح حالياً.</div>
                     </div>
                 </div>
                 <button id="btnStoreOpenReferral" class="btn-action" style="background: linear-gradient(135deg, #ab47bc, #7b1fa2); font-size: 0.85rem; padding: 8px 14px; white-space: nowrap;">
@@ -1188,7 +1189,7 @@
 
                 <!-- تأكيد الأمان والشروط -->
                 <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 10px 14px; margin-top: 12px; font-size: 0.82rem; color: #b0bec5; text-align: right; line-height: 1.5;">
-                    🛡️ <strong>ضمان الأمان والخصوصية:</strong> جميع عمليات التحويل مشفرة ومؤمنة بالكامل بجدار حماية WAF. لن نطلب منك أبداً الرمز السري أو CVV الخاص ببطاقتك.
+                    هذه الميزة غير متاحة؛ لا تُدخل بيانات بنكية أو معلومات بطاقات في اللعبة.
                 </div>
 
                 <!-- زر الإرسال -->
@@ -1421,7 +1422,7 @@
 
                 <h4 style="color: #ffd54f; margin-top: 12px;">1. قواعد اللعب النظيف ومكافحة الغش:</h4>
                 <p>
-                    يحظر تماماً استخدام برامج البوتات (Bots)، أو محررات الذاكرة، أو أي أدوات لتوليد نقاط غير حقيقية. اللعبة محمية بنظام جدار حماية (Anti-Cheat WAF) يرصد أي تلاعب ويقوم بإلغاء النقاط غير الشرعية فوراً.
+                    يحظر تماماً استخدام برامج البوتات (Bots)، أو محررات الذاكرة، أو أي أدوات لتوليد نقاط غير حقيقية. تُحفظ النقاط محلياً في المتصفح، ويمكن تعديلها من أدوات المطور؛ لذلك لا تُستخدم لإثبات ملكية جوائز أو أرصدة.
                 </p>
 
                 <h4 style="color: #ffd54f; margin-top: 12px;">2. طبيعة النقاط والسكينات الافتراضية:</h4>
@@ -2000,7 +2001,7 @@
             <h2 class="modal-title gold" style="font-size: 1.6rem; margin: 0;">ادعُ أصدقاءك واربح النقاط ⭐</h2>
             
             <p class="modal-text" style="font-size: 0.95rem; line-height: 1.6; margin: 0;">
-                شارك رابطك الخاص مع أصدقائك! عند دخول أي صديق جديد للعبة، <strong>ستحصل على 500 نقطة</strong> ويحصل صديقك أيضاً على <strong>500 نقطة هدية ترحيبية</strong> فوراً لفتح السكينات والأسلحة الجديدة داخل اللعبة!
+                يمكنك مشاركة رابط اللعبة مع أصدقائك. لا توجد حالياً مكافآت إحالة أو نقاط تمنح بسبب الزيارات.
             </p>
 
             <!-- بطاقة كود ورابط اللاعب الفريد -->
@@ -2239,7 +2240,7 @@
                 </div>
                 <div class="profile-detail-row">
                     <span class="detail-label">حالة الأمان والحماية:</span>
-                    <span class="detail-value" style="color: #81c784;">🟢 محمي بجدار حماية WAF</span>
+                    <span class="detail-value">لا توجد لوحة حماية أو حسابات خادمية في هذه النسخة</span>
                 </div>
             </div>
 
@@ -2264,7 +2265,7 @@
             <div style="font-size: 3.2rem; margin-bottom: 8px;">🔐</div>
             <h2 class="modal-title gold" style="font-size: 1.5rem; margin-bottom: 6px;">بوابة الإدارة المشفرة</h2>
             <p class="modal-text" style="font-size: 0.9rem; color: #b0bec5; line-height: 1.6; margin-bottom: 20px;">
-                الوصول مقتصر حصرياً على مدير الموقع. النظام مشفر بتقنية <strong>SHA-256</strong> ومحمي بجدار حماية ضد التخمين.
+                الوصول مقتصر حصرياً على مدير الموقع. لوحة الإدارة معطلة حالياً؛ لا توجد مصادقة خادمية آمنة في هذه النسخة.
             </p>
             <div class="monetization-input-group" style="margin-bottom: 18px;">
                 <input type="password" id="adminPinInput" class="monetization-input" placeholder="أدخل الرمز السري للإدارة..." autocomplete="current-password" style="text-align: center; letter-spacing: 3px; font-size: 1.25rem; padding: 14px 16px; border-radius: 12px; border: 2px solid rgba(255, 215, 0, 0.4); background: rgba(10, 12, 18, 0.9); color: #fff;">
@@ -2287,7 +2288,7 @@
     <script src="js/audio.js"></script>
     <script src="js/entities.js"></script>
     <script src="js/levels.js"></script>
-    <script src="js/security.js"></script>
+    <!-- Client-side demo authentication removed: no server-side account system is configured. -->
     <script src="js/admin.js"></script>
     <script src="js/ads.js"></script>
     <script src="js/features.js"></script>
@@ -2297,7 +2298,7 @@
     <script src="js/vouchers.js"></script>
     <script src="js/withdraw.js"></script>
     -->
-    <script src="js/referral.js"></script>
+    <!-- Referral rewards disabled until server-side referral verification exists. -->
     <script src="js/winners.js"></script>
     <script src="js/dhikr.js"></script>
     <script src="js/game.js"></script>
