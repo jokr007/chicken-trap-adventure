@@ -1,10 +1,10 @@
 /**
  * =========================================================================
- * لوحة قائمة الفائزين والمكافآت (Winners & Rewards Board)
+ * لوحة تقدم اللاعب المحلي (Local Player Progress)
  * لعبة مغامرة كوكو والأفخاخ (Chicken Trap Adventure)
  * =========================================================================
- * 1. شريط متحرك (Live Ticker) يُظهر الفائزين وجوائزهم بشكل مستمر أثناء اللعب
- * 2. لوحة متصدرين كاملة تفاعلية مع عرض المراكز والجوائز المستحقة
+ * 1. شريط يعرض نتيجة اللاعب الحالي على هذا الجهاز
+ * 2. عرض محلي لنتيجة اللاعب دون ترتيب عالمي أو جوائز خارجية
  * 3. دمج اللاعب الحالي تلقائياً ومزامنة نقاطه مع تقدم اللعبة
  * 4. تحديث فوري وتلقائي عند تحقيق أرقام قياسية أو ربح نقاط الإعلانات والإحالات
  * 5. حفظ البيانات في الذاكرة المحلية (localStorage)
@@ -143,7 +143,7 @@ class WinnersBoardManager {
             localStorage.setItem(this.highestRankKey, `${myRank}`);
 
             const medal = myRank === 1 ? '🥇 المركز الأول' : (myRank === 2 ? '🥈 المركز الثاني' : (myRank === 3 ? '🥉 المركز الثالث' : `المركز #${myRank}`));
-            const congratsMsg = `🎉 رائع! تقدمت في قائمة الفائزين إلى ${medal} برصيد ${this.playerScore.toLocaleString()} نقطة! 🏆`;
+            const congratsMsg = `🎉 تم تحديث نتيجتك المحلية: ${this.playerScore.toLocaleString()} نقطة.`;
             
             if (window.game && typeof window.game.showToast === 'function') {
                 window.game.showToast(congratsMsg, 'success');
@@ -172,7 +172,7 @@ class WinnersBoardManager {
             let rankBadge = `#${w.rank}`;
             let itemClass = 'ticker-item';
             if (w.rank === 1) {
-                rankBadge = '🥇 #1';
+                rankBadge = 'محلي';
                 itemClass += ' rank-gold';
             } else if (w.rank === 2) {
                 rankBadge = '🥈 #2';
@@ -220,7 +220,7 @@ class WinnersBoardManager {
             }
             if (myScoreDisplay) myScoreDisplay.innerText = `${myEntry.score.toLocaleString()} نقطة`;
             if (myNameDisplay) myNameDisplay.innerText = myEntry.name;
-            if (myPrizeDisplay) myPrizeDisplay.innerText = `🎁 الجائزة المؤهلة: ${myEntry.prize}`;
+            if (myPrizeDisplay) myPrizeDisplay.innerText = `🎮 محتوى داخل اللعبة: ${myEntry.prize}`;
         }
 
         if (!listContainer) return;
@@ -231,7 +231,7 @@ class WinnersBoardManager {
             let medalIcon = `#${w.rank}`;
             if (w.rank === 1) {
                 rankClass = 'top-rank rank-1';
-                medalIcon = '🥇 1';
+                medalIcon = 'محلي';
             } else if (w.rank === 2) {
                 rankClass = 'top-rank rank-2';
                 medalIcon = '🥈 2';
