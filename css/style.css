@@ -4266,3 +4266,50 @@ body.has-touch .mobile-controls,
     flex-wrap: wrap;
     margin-top: 4px;
 }
+
+.quiz-board-wrap {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 2px solid rgba(56, 189, 248, 0.35);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.quiz-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    width: 100%;
+}
+
+.quiz-option-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 12px 10px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quiz-option-btn:hover {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: #38bdf8;
+}
+
+.quiz-option-btn.correct {
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+    border-color: #4ade80;
+}
+
+.quiz-option-btn.wrong {
+    background: linear-gradient(135deg, #c62828, #8e0000);
+    border-color: #f87171;
+}

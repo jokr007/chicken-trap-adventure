@@ -73,7 +73,7 @@
                 </button>
                 <button class="nav-item-btn" id="navBtnGames">
                     <span class="nav-icon">🕹️</span>
-                    <span>ألعاب أخرى (5)</span>
+                    <span>ألعاب أخرى (14)</span>
                 </button>
                 <button class="nav-item-btn" id="navBtnShop">
                     <span class="nav-icon">🎨</span>
@@ -416,7 +416,7 @@
                     🏆 قائمة الفائزين والمكافآت
                 </button>
                 <button id="btnStartMiniGames" class="btn-action" style="background: linear-gradient(135deg, #0288d1, #01579b); font-size: 1rem; padding: 10px 18px;">
-                    🕹️ ألعاب أخرى إضافية (5 ألعاب جديدة!)
+                    🕹️ ألعاب أخرى إضافية (14 لعبة جديدة!)
                 </button>
                 <button id="btnStartShop" class="btn-action" style="background: linear-gradient(135deg, #7b1fa2, #4a148c); font-size: 1rem; padding: 10px 18px;">
                     🎨 متجر السكينات والأسلحة (كوكو شوب)
@@ -762,19 +762,28 @@
         </div>
     </div>
 
-    <!-- نافذة بوابة الألعاب الإضافية (Koko Arcade Hub - 5 ألعاب جديدة) -->
+    <!-- نافذة بوابة الألعاب الإضافية (Koko Arcade Hub - 14 لعبة جديدة) -->
     <div id="miniGamesModal" class="modal-overlay">
         <div class="modal-content" style="max-width: 680px; max-height: 92vh; overflow-y: auto;">
             <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
-                <h2 class="modal-title gold" style="font-size: 1.55rem;">🕹️ بوابة ألعاب كوكو (5 ألعاب إضافية)</h2>
+                <h2 class="modal-title gold" style="font-size: 1.55rem;">🕹️ بوابة ألعاب كوكو (14 لعبة متنوعة)</h2>
                 <button id="btnCloseMiniGames" class="btn-secondary" style="padding: 6px 14px; font-size: 0.9rem;">✕ إغلاق</button>
             </div>
 
             <p class="modal-text" style="font-size: 0.9rem; margin: -6px 0 4px;">
-                العب أياً من هذه الألعاب الخمس، وكل النقاط التي تربحها تُضاف فوراً لرصيدك لشراء السكينات والأسلحة!
+                اختر أي لعبة من الـ 14 لعبة، وكل النقاط التي تربحها تُضاف فوراً لرصيدك لشراء السكينات والأسلحة!
             </p>
 
-            <!-- قائمة الألعاب الـ 5 -->
+            <!-- تبويبات تصنيف الألعاب -->
+            <div id="arcadeCategoryTabs" class="voucher-tabs">
+                <button class="voucher-tab-btn arcade-tab-btn active" data-cat="all">الكل (14)</button>
+                <button class="voucher-tab-btn arcade-tab-btn" data-cat="racing">🏎️ سباقات وقفز</button>
+                <button class="voucher-tab-btn arcade-tab-btn" data-cat="sports">⚽ رياضة ومضرب وبلياردو</button>
+                <button class="voucher-tab-btn arcade-tab-btn" data-cat="shooting">🎯 رماية وقوس</button>
+                <button class="voucher-tab-btn arcade-tab-btn" data-cat="brain">🧠 ذكاء وتحدي أصدقاء</button>
+            </div>
+
+            <!-- قائمة الألعاب الـ 14 -->
             <div id="miniGamesCatalog" class="voucher-grid"></div>
 
             <!-- مسرح اللعبة النشطة -->
@@ -792,6 +801,7 @@
                 <canvas id="miniGameCanvas" width="520" height="350" style="width: 100%; max-width: 520px; border-radius: 14px; border: 2px solid rgba(255, 215, 0, 0.35); background: #0f172a; touch-action: none;"></canvas>
 
                 <div id="memoryBoardContainer" class="memory-board-grid" style="display: none;"></div>
+                <div id="quizBoardContainer" class="quiz-board-wrap" style="display: none;"></div>
 
                 <!-- أزرار تحكم للهواتف -->
                 <div class="minigame-touch-controls">
